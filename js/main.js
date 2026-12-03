@@ -394,7 +394,7 @@
         if (feedback) feedback.textContent = 'Ingresa tu @usuario, correo o teléfono registrado.';
         return;
       }
-      const mailto = `mailto:kelvix110@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:kovex.apps@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
       if (feedback) {
         feedback.textContent = 'Se abrió tu aplicación de correo con la solicitud lista. Si no se abrió, usa el botón "Copiar texto de solicitud".';
@@ -403,12 +403,12 @@
 
     copyBtn?.addEventListener('click', async () => {
       const { subject, body } = buildPayload();
-      const text = `Para: kelvix110@gmail.com\nAsunto: ${subject}\n\n${body}`;
+      const text = `Para: kovex.apps@gmail.com\nAsunto: ${subject}\n\n${body}`;
       try {
         await navigator.clipboard.writeText(text);
-        if (feedback) feedback.textContent = 'Solicitud copiada al portapapeles. Envíala a kelvix110@gmail.com.';
+        if (feedback) feedback.textContent = 'Solicitud copiada al portapapeles. Envíala a kovex.apps@gmail.com.';
       } catch (_) {
-        if (feedback) feedback.textContent = 'Envía tu solicitud directamente a kelvix110@gmail.com indicando tu @usuario o correo.';
+        if (feedback) feedback.textContent = 'Envía tu solicitud directamente a kovex.apps@gmail.com indicando tu @usuario o correo.';
       }
     });
   }
