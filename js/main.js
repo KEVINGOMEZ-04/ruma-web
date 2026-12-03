@@ -36,8 +36,8 @@
       id: 'memories',
       src: 'assets/screens/screen-memories.webp',
       kicker: 'Recuerdos · Google Drive',
-      title: 'Calendario y línea de tiempo compartida',
-      desc: 'Explora los momentos del grupo por mes o en línea de tiempo. Las fotos, videos y notas de voz se respaldan en calidad original dentro de la carpeta de Google Drive de tu grupo.'
+      title: 'Calendario y subcarpetas por grupo en Drive',
+      desc: 'Explora los momentos por mes o en línea de tiempo. Dentro de tu carpeta privada Ruma 🌷, cada espacio propio crea su subcarpeta independiente para respaldar fotos, videos y notas de voz en calidad original.'
     },
     {
       id: 'movies',
@@ -70,9 +70,9 @@
     {
       id: 'chat',
       src: 'assets/screens/screen-chat.webp',
-      kicker: 'Chat contextual',
-      title: 'Conversa citando contenido del grupo',
-      desc: 'Responde enlazando un recuerdo, una actividad o una película directo en la burbuja, reacciona con emojis y comparte fotos, videos o notas de voz sin saturar el dispositivo.'
+      kicker: 'Chat contextual y juegos',
+      title: 'Conversa citando contenido y juega en el chat',
+      desc: 'Responde citando recuerdos, planes o películas, lanza dinámicas en vivo («¿Qué vemos?» con Match secreto, Encuestas, «¿Quién es más probable?» y Pregunta Secreta), reacciona y envía fotos o audios.'
     }
   ];
 

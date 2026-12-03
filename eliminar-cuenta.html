@@ -60,6 +60,7 @@
         <h1>Eliminación de Cuenta y Datos</h1>
         <p>En <strong>ruma</strong> tienes el control total sobre tu cuenta. Desde aquí puedes solicitar la eliminación permanente de tu cuenta o de datos específicos asociados.</p>
         <div class="legal-meta">
+          <span><strong>Última actualización:</strong> Diciembre de 2026</span>
           <span><strong>Plazo de atención:</strong> Máximo 7 días hábiles</span>
           <span><strong>Canal directo:</strong> kelvix110@gmail.com</span>
         </div>
@@ -80,25 +81,25 @@
       <article class="legal-content">
         <section id="que-se-elimina">
           <h2>1. Qué datos se eliminan y plazos</h2>
-          <p>Al solicitar la eliminación definitiva de tu cuenta en <strong>ruma</strong>, borramos permanentemente de nuestra base de datos sincronizada (Firebase Realtime Database) los siguientes registros:</p>
+          <p>Al solicitar la eliminación definitiva de tu cuenta en <strong>ruma</strong>, borramos permanentemente de Firebase Authentication y de nuestra base de datos sincronizada (Firebase Realtime Database) los siguientes registros:</p>
           <ul>
-            <li>Tu cuenta personal: nombre visible, <code>@usuario</code>, correo electrónico, número de teléfono, foto de perfil, biografía y preferencias.</li>
-            <li>Tus credenciales hasheadas (<code>passwordHash</code> y <code>recoveryCodeHash</code>).</li>
-            <li>Tu membresía en todos los grupos en los que participes (si eras creador de un grupo con otros miembros, el liderazgo se transfiere al siguiente administrador o integrante; si eras el único integrante, el grupo también se elimina).</li>
+            <li>Tu cuenta personal: nombre visible, <code>@usuario</code>, correo electrónico, fecha de nacimiento, foto de perfil, biografía, preferencias y tokens de notificaciones push (FCM).</li>
+            <li>Tus credenciales de acceso registradas en Firebase Authentication.</li>
+            <li>Tu membresía en todos los grupos de amigos y en tu espacio de pareja (si eras creador de un espacio con otros miembros activos, el liderazgo se transfiere al siguiente administrador o integrante; si eras el único integrante, el espacio y su contenido —incluidos vales, cápsulas, respuestas diarias y bucket list— también se eliminan).</li>
             <li>Tus adjuntos multimedia propios enviados en el chat y registros asociados que solicites retirar.</li>
           </ul>
           <div class="callout danger">
             <strong>Acción irreversible</strong>
-            Una vez completada la eliminación (en un plazo máximo de <strong>7 días hábiles</strong> tras verificar la titularidad de la cuenta), no es posible recuperar tu cuenta ni el historial borrado. No conservamos copias comerciales ni perfiles residuales.
+            Una vez completada la eliminación (de forma instantánea desde la app o en un plazo máximo de <strong>7 días hábiles</strong> por solicitud web tras verificar la titularidad), no es posible recuperar tu cuenta ni el historial borrado. Si tienes una suscripción activa en Google Play (<em>ruma Parejas</em>, <em>ruma Plus</em> o <em>ruma Extra</em>), recuerda cancelarla desde <em>Google Play → Pagos y suscripciones</em>.
           </div>
         </section>
 
         <section id="google-drive">
           <h2>2. Qué ocurre con tus archivos en Google Drive</h2>
-          <p>Las fotos, videos y notas de voz de Recuerdos que sincronizaste en Google Drive residen directamente en tu propia cuenta de Google Drive (o en la carpeta compartida del grupo), no en servidores de ruma.</p>
+          <p>Las fotos, videos y notas de voz de Recuerdos que sincronizaste en Google Drive residen directamente dentro de tu carpeta privada <code>Ruma 🌷</code> y sus subcarpetas por espacio (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>), no en servidores de ruma.</p>
           <ul>
             <li>Eliminar tu cuenta de ruma <strong>no borra</strong> los archivos que ya estén guardados en tu Google Drive personal para evitar pérdida accidental de tus recuerdos.</li>
-            <li>Si deseas eliminar esos archivos o revocar el acceso de ruma, puedes hacerlo directamente desde tu cuenta de Google Drive y desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Permisos de cuenta de Google</a>.</li>
+            <li>Si deseas eliminar esas carpetas o revocar el acceso de ruma, puedes hacerlo directamente desde tu Google Drive y desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Permisos de cuenta de Google</a>.</li>
           </ul>
         </section>
 
@@ -106,9 +107,9 @@
           <h2>3. Eliminación instantánea desde dentro de la app</h2>
           <p>Sin necesidad de esperar una solicitud por correo, puedes eliminar tu cuenta completa o datos puntuales al instante dentro de <strong>ruma</strong>:</p>
           <ul>
-            <li><strong>Eliminar tu cuenta completa ahora:</strong> entra a <em>Ajustes → Privacidad y Términos → Eliminar mi cuenta ahora</em> para borrar de forma inmediata tu cuenta de Firebase Authentication, perfil, tokens de notificaciones y membresías de grupo.</li>
-            <li><strong>Contenido puntual:</strong> tus mensajes del chat (y adjuntos), recuerdos, actividades, metas, notas, películas, series, libros y canciones.</li>
-            <li><strong>Grupos:</strong> eliminar cualquier grupo creado por ti o salir voluntariamente de grupos unidos.</li>
+            <li><strong>Eliminar tu cuenta completa ahora:</strong> entra a <em>Ajustes → Privacidad y Términos → Eliminar mi cuenta ahora</em> para borrar de forma inmediata tu cuenta de Firebase Authentication, perfil, tokens de notificaciones y membresías.</li>
+            <li><strong>Contenido puntual:</strong> tus mensajes del chat (y adjuntos), recuerdos, vales de amor, cápsulas del tiempo, elementos del bucket list, actividades, metas, notas, películas, series, libros y canciones.</li>
+            <li><strong>Espacios:</strong> eliminar cualquier grupo o espacio de pareja creado por ti o salir voluntariamente de espacios unidos.</li>
           </ul>
         </section>
 

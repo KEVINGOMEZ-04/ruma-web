@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://kevingomez-04.github.io/ruma-web/sitemap.xml
+

@@ -6,10 +6,12 @@ Sitio web oficial, presentación de producto y documentos legales de **ruma**, d
 
 | Archivo | Propósito |
 | :--- | :--- |
-| `index.html` | Landing oficial (vista previa interactiva, funciones, cómo funciona, Plan Free vs ruma Plus y FAQ) |
-| `terminos.html` (y alias `terms.html`) | Términos y Condiciones de Uso |
-| `privacidad.html` (y alias `privacy.html`) | Política de Privacidad (incluye declaración de Uso Limitado de Google API Services) |
+| `index.html` | Landing oficial (vista previa interactiva, recorrido, Apartado de Parejas, Modo Fiesta, 4 planes Basic/Parejas/Plus/Extra y FAQ) |
+| `terminos.html` (y alias `terms.html`) | Términos y Condiciones de Uso (v1.2, incluye los 4 planes y Google Play Billing) |
+| `privacidad.html` (y alias `privacy.html`) | Política de Privacidad (incluye Uso Limitado de Google API Services y subcarpetas `Ruma 🌷 / <Espacio>`) |
 | `eliminar-cuenta.html` | Eliminación de Cuenta y Datos (URL requerida por Google Play Store) |
+| `.well-known/assetlinks.json` | Verificación de Android App Links (`app.ruma.social`) |
+| `sitemap.xml` y `robots.txt` | Indexación SEO para Google Search y revisores de OAuth / Play |
 
 ## Cómo conectar tu dominio propio (ej. `ruma.app` o `getruma.com`)
 

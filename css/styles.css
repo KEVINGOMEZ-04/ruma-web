@@ -2224,3 +2224,162 @@ code { overflow-wrap: anywhere; word-break: break-word; }
   .tour-sticky .device-viewport { max-height: 420px; }
   .tour-sticky { gap: 0.85rem; }
 }
+
+/* ── Apartado de Parejas & Modo Fiesta (#parejas) + 4 Planes v1.2 ──────── */
+.couple-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.couple-feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.couple-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
+}
+
+.couple-feature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.15rem;
+}
+
+.couple-feature-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.couple-feature-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.couple-feature-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.couple-feature-card p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.party-spotlight {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.party-spotlight-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.45rem;
+}
+
+.party-spotlight h3 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+}
+
+.party-spotlight p {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.party-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.party-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+
+.party-points strong { color: var(--ink); }
+
+.plan-tag.rose {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+}
+
+.plan-card.plan-couple {
+  border-color: rgba(192, 38, 211, 0.28);
+}
+
+.plans-footnote {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1024px) {
+  .couple-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .party-spotlight { grid-template-columns: 1fr; padding: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  .couple-features-grid { grid-template-columns: 1fr; }
+}
+
