@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark" data-palette="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FCFAFF" />
+  <meta name="theme-color" content="#0F1422" />
   <title>Política de Privacidad — ruma</title>
   <meta name="description" content="Política de Privacidad oficial de ruma: datos recopilados, seguridad con Firebase Authentication, cumplimiento de Uso Limitado de Google API Services (drive.file), Google Play Billing y derechos de eliminación." />
   <link rel="icon" type="image/png" href="assets/ruma_icon_192.png" />
@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="./" class="brand" aria-label="ruma — Inicio">
-        <img src="assets/ruma_home_axolotl.png" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
+        <img src="assets/ruma_icon_192.png" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
         <span>ruma</span>
       </a>
 
@@ -115,8 +115,8 @@
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Contenido de grupos y pareja</strong></td>
-                <td data-label="Datos concretos">Actividades, responsabilidades, metas, notas, fechas especiales y aniversarios, reseñas, progreso de películas/series/libros, canciones, mensajes y juegos del chat, partidas de Modo Fiesta, estados del día, latidos, respuestas de la Pregunta Diaria, vales de amor, cápsulas del tiempo y bucket list.</td>
-                <td data-label="Finalidad">Sincronizar en tiempo real la información compartida únicamente con los integrantes autorizados de cada espacio.</td>
+                <td data-label="Datos concretos">Actividades, planes de cine, responsabilidades, metas, notas, fechas especiales y aniversarios, reseñas, progreso de películas/series/libros, canciones, un resumen compacto y anónimo de gustos (<code>tasteProfile</code>: calificaciones y géneros sin nombres de otros grupos ni reseñas privadas) para <strong>Compatibilidad de Gustos</strong>, mensajes y juegos del chat (archivados de forma local-first en tu dispositivo), partidas de Modo Fiesta (incluidas cartas personalizadas del grupo), estados del día, latidos, respuestas de la Pregunta Diaria, vales de amor, cápsulas del tiempo y bucket list.</td>
+                <td data-label="Finalidad">Sincronizar en tiempo real la información compartida únicamente con los integrantes autorizados de cada espacio y calcular tu afinidad personal sin exponer otros espacios.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Multimedia</strong></td>
@@ -144,7 +144,7 @@
           <p>Cuando decides conectar tu cuenta de Google para utilizar las funciones de respaldo en Google Drive, ruma solicita únicamente los permisos (<em>scopes</em>) mínimos necesarios:</p>
           <ul>
             <li><code>openid</code>, <code>email</code> y <code>profile</code>: para autenticar tu identidad y mostrar tu correo, nombre e imagen de la cuenta de Google vinculada.</li>
-            <li><code>https://www.googleapis.com/auth/drive.file</code>: permiso de alcance mínimo para crear y gestionar exclusivamente tu carpeta raíz privada <code>Ruma 🌷</code>, una subcarpeta independiente por cada espacio del cual eres propietario (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>) y dentro de cada una las subcarpetas de recuerdos (<code>[Título] - [Fecha]</code>).</li>
+            <li><code>https://www.googleapis.com/auth/drive.file</code>: permiso de alcance mínimo para crear y gestionar exclusivamente tu carpeta raíz privada <code>Ruma 🌷</code>, una subcarpeta independiente por cada espacio del cual eres propietario (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>), dentro de cada una las subcarpetas de recuerdos (<code>[Título] - [Fecha]</code>) y, de forma opcional bajo tu solicitud directa, un archivo personal de respaldo del historial de chats (<code>ruma-chat-backup-v1.json</code>).</li>
           </ul>
 
           <div class="callout">
@@ -160,7 +160,7 @@
           <ul>
             <li><strong>Cifrado en tránsito:</strong> todas las comunicaciones con nuestros servidores y APIs externas se realizan exclusivamente mediante HTTPS/TLS.</li>
             <li><strong>Autenticación y credenciales:</strong> la autenticación de cuentas opera con <strong>Firebase Authentication</strong> y tokens JWT verificados en servidor; en Android los tokens de sesión y OAuth se almacenan cifrados mediante Android Keystore. Nunca almacenamos contraseñas en texto plano.</li>
-            <li><strong>Control de acceso y sincronización particionada:</strong> los datos de cada grupo y espacio de pareja en Firebase Realtime Database están restringidos por reglas de seguridad únicamente a los miembros autorizados de ese espacio, y los archivos multimedia pesados se respaldan en la subcarpeta dedicada de tu Google Drive.</li>
+            <li><strong>Control de acceso y chat local-first:</strong> los datos de cada grupo y espacio de pareja en Firebase Realtime Database están restringidos por reglas de seguridad únicamente a los miembros autorizados de ese espacio. El historial completo del chat se conserva localmente en tu dispositivo (<em>local-first</em>), con una ventana móvil de sincronización en nube de <strong>7 días</strong>; las fotos y notas de voz enviadas en el chat usan un relay temporal en <strong>Cloudflare R2</strong> con eliminación automática a los <strong>14 días</strong>. Los archivos pesados de Recuerdos se respaldan en la subcarpeta dedicada de tu Google Drive.</li>
             <li><strong>Operación en segundo plano (Android):</strong> la app utiliza notificaciones push (Firebase Cloud Messaging), transferencias de archivos iniciadas por el usuario hacia Google Drive (WorkManager / servicio con notificación visible de progreso) y recordatorios locales programados para cumpleaños, aniversarios, planes y metas.</li>
           </ul>
         </section>
@@ -170,10 +170,11 @@
           <p>Para ofrecer sus funciones, ruma se comunica con los siguientes servicios externos:</p>
           <ul>
             <li><strong>Google Firebase (Authentication, Realtime Database y Cloud Messaging):</strong> gestión segura de cuentas, sincronización en tiempo real de tus espacios y envío de notificaciones push (almacenando el token técnico del dispositivo mientras mantengas sesión iniciada).</li>
-            <li><strong>Cloudflare Workers:</strong> capa intermediaria segura para búsqueda de catálogo multimedia, envío de notificaciones push, validación de códigos de invitación, sincronización de suscripciones y eliminación definitiva de cuentas.</li>
+            <li><strong>Cloudflare Workers y Cloudflare R2:</strong> capa intermediaria segura para búsqueda de catálogo multimedia (con caché de 24 h), envío de notificaciones push, validación de códigos de invitación, cartas personalizadas y giros de Modo Fiesta, sincronización de suscripciones, eliminación definitiva de cuentas y relay temporal de multimedia del chat en R2 (borrado automático a los 14 días).</li>
             <li><strong>Google Play Billing y RevenueCat (Android):</strong> procesamiento oficial de las suscripciones <strong>ruma Parejas</strong>, <strong>ruma Plus</strong> y <strong>ruma Extra</strong> y verificación del estado de compra. ruma nunca accede ni almacena datos de tu tarjeta bancaria.</li>
-            <li><strong>Google Drive API (opcional, alcance <code>drive.file</code>):</strong> almacenamiento directo de álbumes de Recuerdos organizados por espacio dentro de tu propia cuenta de Drive.</li>
-            <li><strong>TMDb, Apple iTunes, LRCLIB, Google Books y Open Library:</strong> búsquedas públicas de fichas técnicas de películas, series, canciones, letras y libros sin enviar datos personales.</li>
+            <li><strong>Google Drive API (opcional, alcance <code>drive.file</code>):</strong> almacenamiento directo de álbumes de Recuerdos organizados por espacio y respaldo personal opcional de chats (<code>ruma-chat-backup-v1.json</code>) dentro de tu propia carpeta <code>Ruma 🌷</code>.</li>
+            <li><strong>TMDb, Apple iTunes, LRCLIB, Google Books y Open Library:</strong> búsquedas públicas de fichas técnicas y cartelera de cine en Colombia en caché (películas, series, canciones, letras y libros) sin enviar datos personales.</li>
+            <li><strong>Enlaces externos de cines (Colombia):</strong> los accesos a cadenas de cine (Cine Colombia, Cinemark, Cineprox, Cinépolis, Royal Films) y JustWatch CO se abren en tu navegador o Chrome Custom Tabs sin enviar datos personales desde ruma.</li>
           </ul>
         </section>
 

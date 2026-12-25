@@ -1,12 +1,23 @@
 /**
- * ruma — Sitio Web Oficial (v1.2.2)
+ * ruma — Sitio Web Oficial (v1.3.3)
  * Interactividad global: tema claro/oscuro, barra de lectura, escenario 3D Hero,
- * demos interactivas de novedades v1.2 (salidas próximas, calendario unificado, perfiles),
- * experiencias interactivas de parejas, recorrido guiado, galería, lightbox y eliminación de cuenta.
+ * demos interactivas de novedades v1.3.3 (cartelera CO, afinidad, 7 paletas, chat local-first,
+ * salidas próximas y perfiles), experiencias de parejas, recorrido guiado, galería, lightbox
+ * y eliminación de cuenta.
  */
 
 (function () {
-  const THEME_KEY = 'ruma_web_theme';
+  const THEME_KEY = 'ruma_web_theme_v2';
+  const PALETTE_KEY = 'ruma_web_palette_v1';
+  const THEME_COLORS = {
+    indigo: { dark: '#0F1422', light: '#F8FAFF' },
+    original: { dark: '#15111E', light: '#FCFAFF' },
+    graphite: { dark: '#101114', light: '#FAFAFB' },
+    emerald: { dark: '#0C1714', light: '#F5FBF8' },
+    ocean: { dark: '#0A1524', light: '#F4F9FF' },
+    amber: { dark: '#17130E', light: '#FFFBF5' },
+    lavender: { dark: '#141222', light: '#FAF9FF' }
+  };
 
   const SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -43,9 +54,9 @@
     {
       id: 'movies',
       src: 'assets/screens/screen-movies.webp',
-      kicker: 'Club de Cine',
-      title: 'Películas conectadas a TMDb',
-      desc: 'Lleva el estado individual de cada integrante (Por ver, Vista, Favorita), califica, comparte reseñas y decide qué ver hoy usando Match secreto o votación en el chat.'
+      kicker: 'Club de Cine · Cartelera CO',
+      title: 'Películas TMDb y Cartelera de Cine en Colombia',
+      desc: 'Lleva el estado individual de cada integrante, califica y decide qué ver en el chat. En ruma Extra desbloqueas la Cartelera de Cine en Colombia (5 cadenas en 21+ ciudades) con afinidad grupal y planes con checklist.'
     },
     {
       id: 'series',
@@ -71,9 +82,9 @@
     {
       id: 'chat',
       src: 'assets/screens/screen-chat.webp',
-      kicker: 'Chat 2.0 interactivo',
-      title: 'Conversa citando contenido y juega en vivo',
-      desc: 'Cita recuerdos, planes o películas en el chat y lanza dinámicas en tiempo real: «¿Qué vemos hoy?» con Match secreto, Encuestas, «¿Quién es más probable?» con corona y Pregunta con Velo.'
+      kicker: 'Chat 2.0 · Local-First',
+      title: 'Local-first, citas, juegos y copia opcional en Drive',
+      desc: 'Historial en tu dispositivo (ventana en nube de 7 días), deslizar para responder, menú Bottom Sheet multi-tema, @menciones, galería, relay R2 de 14 días, respaldo opcional en Drive y 4 dinámicas en vivo.'
     }
   ];
 
@@ -93,12 +104,25 @@
     return SCREENS_CATALOG.find(s => s.id === id) || SCREENS_CATALOG[0];
   }
 
-  /* ── Tema Claro / Oscuro ─────────────────────────────────────────────── */
-  function applyTheme(theme) {
-    const next = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
+  /* ── Tema Claro / Oscuro y Paleta Oficial (Noche Índigo por defecto) ── */
+  function syncMetaThemeColor() {
+    const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const pal = document.documentElement.getAttribute('data-palette') || 'indigo';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#100E15' : '#FBF9F6');
+    if (meta) meta.setAttribute('content', (THEME_COLORS[pal] || THEME_COLORS.indigo)[theme]);
+  }
+
+  function applyPalette(paletteId) {
+    const next = Object.prototype.hasOwnProperty.call(THEME_COLORS, paletteId) ? paletteId : 'indigo';
+    document.documentElement.setAttribute('data-palette', next);
+    syncMetaThemeColor();
+    try { localStorage.setItem(PALETTE_KEY, next); } catch (_) {}
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    syncMetaThemeColor();
     const btn = document.getElementById('theme-toggle');
     if (btn) {
       btn.innerHTML = next === 'dark' ? SUN_SVG : MOON_SVG;
@@ -109,13 +133,116 @@
   }
 
   function initTheme() {
-    let saved = 'light';
-    try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (_) {}
-    applyTheme(saved);
+    let savedTheme = 'dark';
+    let savedPalette = 'indigo';
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      savedPalette = localStorage.getItem(PALETTE_KEY) || 'indigo';
+    } catch (_) {}
+    applyPalette(savedPalette);
+    applyTheme(savedTheme);
     document.getElementById('theme-toggle')?.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
+  }
+
+  /* ── Fondo Ambiental Cósmico (port ligero de ruma-app) ───────────────── */
+  function initCosmicBackground() {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'ruma-cosmic-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let w = 0, h = 0, raf = null, running = true, lastFrame = 0;
+    let stars = [], nebulae = [];
+    let cachedKey = '';
+    let colors = { n1: 'rgba(79,70,229,0.16)', n2: 'rgba(56,189,248,0.11)', n3: 'rgba(99,102,241,0.10)', sp: '224,231,255', sa: '125,211,252' };
+
+    const syncColors = () => {
+      const root = document.documentElement;
+      const key = `${root.getAttribute('data-theme') || 'dark'}|${root.getAttribute('data-palette') || 'indigo'}`;
+      if (key === cachedKey) return colors;
+      cachedKey = key;
+      const cs = getComputedStyle(root);
+      const gv = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
+      colors = {
+        n1: gv('--nebula-1', colors.n1),
+        n2: gv('--nebula-2', colors.n2),
+        n3: gv('--nebula-3', colors.n3),
+        sp: gv('--star-primary-rgb', '224, 231, 255'),
+        sa: gv('--star-accent-rgb', '125, 211, 252')
+      };
+      return colors;
+    };
+
+    const resize = () => {
+      const compact = window.innerWidth < 768;
+      w = canvas.width = compact ? Math.max(180, Math.round(window.innerWidth * 0.5)) : window.innerWidth;
+      h = canvas.height = compact ? Math.max(260, Math.round(window.innerHeight * 0.5)) : window.innerHeight;
+      stars = Array.from({ length: compact ? 14 : 42 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 1.4 + 0.4,
+        alpha: Math.random() * 0.36 + 0.1,
+        spd: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
+        vy: -Math.random() * 0.08 - 0.02,
+        acc: Math.random() > 0.62
+      }));
+      nebulae = [
+        { x: w * 0.15, y: h * 0.18, r: Math.min(w, h) * 0.5, k: 'n1', vx: 0.04, vy: 0.028 },
+        { x: w * 0.85, y: h * 0.44, r: Math.min(w, h) * 0.46, k: 'n2', vx: -0.032, vy: 0.032 },
+        { x: w * 0.48, y: h * 0.88, r: Math.min(w, h) * 0.52, k: 'n3', vx: 0.028, vy: -0.028 }
+      ];
+    };
+
+    const tick = (now = 0) => {
+      if (!running) return;
+      const minMs = window.innerWidth < 768 ? 64 : 24;
+      if (!lastFrame || now - lastFrame >= minMs) {
+        lastFrame = now;
+        const c = syncColors();
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        ctx.clearRect(0, 0, w, h);
+        for (const n of nebulae) {
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+          const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+          g.addColorStop(0, c[n.k] || c.n1);
+          g.addColorStop(1, 'transparent');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!isLight) {
+          for (const s of stars) {
+            s.y += s.vy;
+            if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+            s.alpha += s.spd;
+            if (s.alpha > 0.48 || s.alpha < 0.08) s.spd *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${s.acc ? c.sa : c.sp}, ${Math.max(0.05, Math.min(0.5, s.alpha))})`;
+            ctx.fill();
+          }
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+      else if (!running) { running = true; raf = requestAnimationFrame(tick); }
+    });
+    resize();
+    raf = requestAnimationFrame(tick);
   }
 
   /* ── Barra de Progreso de Lectura y Header Elevado ───────────────────── */
@@ -298,9 +425,205 @@
     });
   }
 
-  /* ── Laboratorios Interactivos de Novedades v1.2 ─────────────────────── */
+  /* ── Laboratorios Interactivos de Novedades v1.3.3 ───────────────────── */
   function initWhatsNewLabs() {
-    // 1. Alerta de Salida Próxima + Recordatorios Anti-Spam (max 3)
+    // 1. Cartelera de Cine en Colombia (5 cadenas reales por ciudad)
+    const CINEMA_CITIES_DATA = {
+      bogota: {
+        name: 'Bogotá',
+        chains: ['Cine Colombia', 'Cinemark', 'Cineprox', 'Cinépolis', 'Royal Films'],
+        aff: '✨ 91 % afinidad',
+        sub: '5 cadenas disponibles · Abre horarios oficiales en Chrome Custom Tabs.'
+      },
+      medellin: {
+        name: 'Medellín',
+        chains: ['Cine Colombia', 'Cinemark', 'Cineprox', 'Cinépolis', 'Royal Films'],
+        aff: '✨ 89 % afinidad',
+        sub: '5 cadenas disponibles · Filtra estrenos del jueves y próximos 95 días.'
+      },
+      cali: {
+        name: 'Cali',
+        chains: ['Cine Colombia', 'Cinemark', 'Cinépolis', 'Royal Films'],
+        aff: '✨ 87 % afinidad',
+        sub: '4 cadenas disponibles · Sin venta directa de boletas dentro de ruma.'
+      },
+      barranquilla: {
+        name: 'Barranquilla',
+        chains: ['Cine Colombia', 'Cinemark', 'Cineprox', 'Cinépolis', 'Royal Films'],
+        aff: '✨ 88 % afinidad',
+        sub: '5 cadenas disponibles · Crea el plan con formato, sillas y checklist.'
+      },
+      pereira: {
+        name: 'Pereira',
+        chains: ['Cine Colombia', 'Cinemark', 'Royal Films'],
+        aff: '✨ 85 % afinidad',
+        sub: '3 cadenas disponibles · Sincroniza la salida con el calendario del grupo.'
+      }
+    };
+
+    const cinemaCityBtns = document.querySelectorAll('[data-cinema-city]');
+    const cinemaChainsEl = document.getElementById('demo-cinema-chains');
+    const cinemaTitleEl = document.getElementById('demo-cinema-title');
+    const cinemaAffEl = document.getElementById('demo-cinema-aff');
+    const cinemaSubEl = document.getElementById('demo-cinema-sub');
+
+    if (cinemaCityBtns.length && cinemaChainsEl) {
+      cinemaCityBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-cinema-city');
+          const info = CINEMA_CITIES_DATA[id];
+          if (!info) return;
+          cinemaCityBtns.forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          cinemaChainsEl.innerHTML = info.chains.map(c => `<span class="cinema-chain-pill">${c}</span>`).join('');
+          if (cinemaTitleEl) cinemaTitleEl.textContent = `🎟️ Estreno del jueves · ${info.name}`;
+          if (cinemaAffEl) cinemaAffEl.textContent = info.aff;
+          if (cinemaSubEl) cinemaSubEl.textContent = info.sub;
+        });
+      });
+    }
+
+    // 2. Compatibilidad de Gustos (ruma Extra)
+    const TASTE_PROFILES = {
+      sofi: {
+        pct: '92%',
+        tier: '✨ Almas gemelas culturales',
+        basis: '7 obras en común (2 desde fuera) + géneros afines',
+        cats: { Pelis: '95%', Series: '90%', Música: '88%', Libros: '94%' },
+        genres: ['Sci-Fi', 'Indie', 'Drama', 'Fantasía']
+      },
+      meli: {
+        pct: '81%',
+        tier: '🔥 Súper compatibles',
+        basis: '5 obras en común (1 desde fuera) + géneros afines',
+        cats: { Pelis: '84%', Series: '82%', Música: '79%', Libros: '77%' },
+        genres: ['Comedia', 'Pop', 'Animación', 'Aventura']
+      },
+      mateo: {
+        pct: '68%',
+        tier: '🎬 Buena sintonía',
+        basis: '3 obras en común + afinidad por géneros favoritos',
+        cats: { Pelis: '74%', Series: '69%', Música: '62%', Libros: '65%' },
+        genres: ['Acción', 'Thriller', 'Rock']
+      }
+    };
+
+    const tasteBtns = document.querySelectorAll('[data-taste-member]');
+    const tastePctEl = document.getElementById('demo-taste-pct');
+    const tasteTierEl = document.getElementById('demo-taste-tier');
+    const tasteBasisEl = document.getElementById('demo-taste-basis');
+    const tasteCatsEl = document.getElementById('demo-taste-cats');
+    const tasteGenresEl = document.getElementById('demo-taste-genres');
+
+    if (tasteBtns.length && tastePctEl) {
+      tasteBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-taste-member');
+          const data = TASTE_PROFILES[id];
+          if (!data) return;
+          tasteBtns.forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          tastePctEl.textContent = data.pct;
+          if (tasteTierEl) tasteTierEl.textContent = data.tier;
+          if (tasteBasisEl) tasteBasisEl.textContent = data.basis;
+          if (tasteCatsEl) {
+            tasteCatsEl.innerHTML = Object.entries(data.cats)
+              .map(([k, v]) => `<div class="taste-cat-cell"><b>${v}</b><small>${k}</small></div>`)
+              .join('');
+          }
+          if (tasteGenresEl) {
+            tasteGenresEl.innerHTML = data.genres.map(g => `<span>${g}</span>`).join('');
+          }
+        });
+      });
+    }
+
+    // 3. Selector interactivo de las 7 paletas oficiales de ruma
+    const APP_PALETTES_DATA = {
+      indigo: { name: 'Noche Índigo', desc: 'Moderno, limpio y equilibrado en índigo y cian.', dot: '#6366F1', acc: '#38BDF8', darkBg: '#0F1422', tier: 'Gratis' },
+      original: { name: 'Rosa Violeta', desc: 'La paleta clásica original de ruma en violeta y rosa.', dot: '#7C3AED', acc: '#F0ABFC', darkBg: '#15111E', tier: 'Gratis' },
+      graphite: { name: 'Grafito Minimal', desc: 'Neutro sobrio y elegante con acento azul acero.', dot: '#475569', acc: '#93C5FD', darkBg: '#101114', tier: 'Extra' },
+      emerald: { name: 'Bosque Esmeralda', desc: 'Verde profundo con turquesa, ideal para lectura.', dot: '#059669', acc: '#2DD4BF', darkBg: '#0C1714', tier: 'Extra' },
+      ocean: { name: 'Océano Profundo', desc: 'Azul marino nítido con acentos aqua y celeste.', dot: '#0284C7', acc: '#22D3EE', darkBg: '#0A1524', tier: 'Extra' },
+      amber: { name: 'Ámbar Nocturno', desc: 'Tonos café espresso y ámbar cálido estilo cine.', dot: '#D97706', acc: '#FB923C', darkBg: '#17130E', tier: 'Extra' },
+      lavender: { name: 'Lavanda Suave', desc: 'Violeta limpio y azul lavanda sin tonos fucsia.', dot: '#6D28D9', acc: '#818CF8', darkBg: '#141222', tier: 'Extra' }
+    };
+
+    const paletteBtns = document.querySelectorAll('[data-palette-id]');
+    const palettePreview = document.getElementById('demo-palette-preview');
+    const paletteName = document.getElementById('demo-palette-name');
+    const paletteTier = document.getElementById('demo-palette-tier');
+    const paletteDesc = document.getElementById('demo-palette-desc');
+
+    if (paletteBtns.length && palettePreview) {
+      const selectPaletteUi = (id, syncGlobal = false) => {
+        const meta = APP_PALETTES_DATA[id] || APP_PALETTES_DATA.indigo;
+        const safeId = APP_PALETTES_DATA[id] ? id : 'indigo';
+        paletteBtns.forEach(b => {
+          const on = b.getAttribute('data-palette-id') === safeId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        palettePreview.style.setProperty('--pv-bg', meta.darkBg);
+        palettePreview.style.setProperty('--pv-dot', meta.dot);
+        palettePreview.style.setProperty('--pv-acc', meta.acc);
+        if (paletteName) paletteName.textContent = meta.name;
+        if (paletteTier) paletteTier.textContent = meta.tier;
+        if (paletteDesc) paletteDesc.textContent = meta.desc;
+        if (syncGlobal) applyPalette(safeId);
+      };
+
+      selectPaletteUi(document.documentElement.getAttribute('data-palette') || 'indigo', false);
+
+      paletteBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectPaletteUi(btn.getAttribute('data-palette-id'), true);
+        });
+      });
+    }
+
+    // 4. Chat Local-First: menú Bottom Sheet y respaldo opcional en Google Drive
+    const sheetBtn = document.getElementById('demo-chat-sheet-btn');
+    const sheetEl = document.getElementById('demo-chat-sheet');
+    if (sheetBtn && sheetEl) {
+      sheetBtn.addEventListener('click', () => {
+        const isHidden = sheetEl.hasAttribute('hidden');
+        if (isHidden) {
+          sheetEl.removeAttribute('hidden');
+          sheetBtn.setAttribute('aria-expanded', 'true');
+          sheetBtn.textContent = '✕ Cerrar menú Bottom Sheet';
+        } else {
+          sheetEl.setAttribute('hidden', '');
+          sheetBtn.setAttribute('aria-expanded', 'false');
+          sheetBtn.textContent = '⋮ Abrir menú Bottom Sheet';
+        }
+      });
+    }
+
+    const backupBtn = document.getElementById('demo-chat-backup-btn');
+    const backupStatus = document.getElementById('demo-chat-backup-status');
+    if (backupBtn && backupStatus) {
+      let backedUp = false;
+      backupBtn.addEventListener('click', () => {
+        backedUp = !backedUp;
+        backupBtn.classList.toggle('is-done', backedUp);
+        if (backedUp) {
+          backupBtn.textContent = '✅ Copia guardada en tu Drive';
+          backupStatus.innerHTML = '✅ Copia guardada en <code>Ruma 🌷 / ruma-chat-backup-v1.json</code> (scope <code>drive.file</code>).';
+        } else {
+          backupBtn.textContent = '☁️ Respaldo opcional en Drive';
+          backupStatus.innerHTML = 'Local-first · Relay R2 14 días · <code>ruma-chat-backup-v1.json</code> en <code>Ruma 🌷</code>';
+        }
+      });
+    }
+
+    // 5. Alerta de Salida Próxima + Recordatorios Anti-Spam (max 3)
     const remindBtn = document.getElementById('demo-outing-remind');
     const remindToast = document.getElementById('demo-outing-toast');
     if (remindBtn && remindToast) {
@@ -325,41 +648,7 @@
       });
     }
 
-    // 2. Calendario Unificado (Recuerdos + Salidas + Metas + Cumpleaños)
-    const calDays = document.querySelectorAll('[data-cal-day]');
-    const calDetail = document.getElementById('demo-cal-detail');
-    const CAL_EVENTS = {
-      '6': {
-        title: '📸 Recuerdo en Drive · Tarde de Mirador y Café',
-        sub: '14 fotos HD + nota de voz en Ruma 🌷 / Los de Siempre'
-      },
-      '14': {
-        title: '🎂 Cumpleaños automático · Sofi',
-        sub: 'Sincronizado desde su fecha de nacimiento · Celebración en Inicio'
-      },
-      '21': {
-        title: '🎬 Salida próxima · Cine — Estreno viernes',
-        sub: '7:30 p. m. · 3/4 responsabilidades listas · Recordatorios activos'
-      },
-      '28': {
-        title: '🎯 Meta del grupo · Escapada a la montaña',
-        sub: 'Fecha objetivo · 75 % de avance · Cotización y notas compartidas'
-      }
-    };
-
-    if (calDays.length && calDetail) {
-      calDays.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const day = btn.getAttribute('data-cal-day');
-          const info = CAL_EVENTS[day];
-          if (!info) return;
-          calDays.forEach(d => d.classList.toggle('active', d === btn));
-          calDetail.innerHTML = `<b>${info.title}</b><small>${info.sub}</small>`;
-        });
-      });
-    }
-
-    // 3. Perfil Real de Miembro (Basic vs Premium + Marcos Celestial / Gold / Neon)
+    // 6. Perfil Real de Miembro (Basic vs Premium + Marcos Celestial / Gold / Neon)
     const profileCard = document.getElementById('demo-profile-card');
     const tierBtns = document.querySelectorAll('[data-profile-tier]');
     const frameBtns = document.querySelectorAll('[data-profile-frame]');
@@ -380,7 +669,7 @@
         });
         if (tierPill) {
           tierPill.textContent = currentTier === 'basic'
-            ? '🌱 Basic · Marco Ajolote'
+            ? '🌱 Basic · Degradados + Ajolote'
             : `✨ Plus · Marco ${currentFrame.charAt(0).toUpperCase() + currentFrame.slice(1)}`;
         }
       };
@@ -660,7 +949,7 @@
         b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.12}px, ${(e.clientY - r.top - r.height / 2) * 0.2}px)`; });
         b.addEventListener('pointerleave', () => { b.style.transform = ''; });
       });
-      document.querySelectorAll('.hero-metric').forEach(c => {
+      document.querySelectorAll('.hero-metric, .feature-lab-card').forEach(c => {
         c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%'); });
       });
     }
@@ -669,6 +958,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initPolish();
     initTheme();
+    initCosmicBackground();
     initScrollChrome();
     initMobileNav();
     initLightbox();

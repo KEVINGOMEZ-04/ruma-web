@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark" data-palette="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FCFAFF" />
+  <meta name="theme-color" content="#0F1422" />
   <title>Eliminación de Cuenta y Datos — ruma</title>
   <meta name="description" content="Cómo solicitar la eliminación definitiva de tu cuenta y datos personales en ruma, qué datos se borran y en cuánto tiempo se procesa tu solicitud." />
   <link rel="icon" type="image/png" href="assets/ruma_icon_192.png" />
@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="./" class="brand" aria-label="ruma — Inicio">
-        <img src="assets/ruma_home_axolotl.png" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
+        <img src="assets/ruma_icon_192.png" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
         <span>ruma</span>
       </a>
 
@@ -95,11 +95,12 @@
         </section>
 
         <section id="google-drive">
-          <h2>2. Qué ocurre con tus archivos en Google Drive</h2>
-          <p>Las fotos, videos y notas de voz de Recuerdos que sincronizaste en Google Drive residen directamente dentro de tu carpeta privada <code>Ruma 🌷</code> y sus subcarpetas por espacio (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>), no en servidores de ruma.</p>
+          <h2>2. Qué ocurre con tus archivos en Google Drive y caché local</h2>
+          <p>Las fotos, videos y notas de voz de Recuerdos que sincronizaste en Google Drive —y, si lo activaste manualmente, tu copia opcional de historial de chats (<code>ruma-chat-backup-v1.json</code>)— residen directamente dentro de tu carpeta privada <code>Ruma 🌷</code> y sus subcarpetas por espacio (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>), no en servidores de ruma.</p>
           <ul>
-            <li>Eliminar tu cuenta de ruma <strong>no borra</strong> los archivos que ya estén guardados en tu Google Drive personal para evitar pérdida accidental de tus recuerdos.</li>
-            <li>Si deseas eliminar esas carpetas o revocar el acceso de ruma, puedes hacerlo directamente desde tu Google Drive y desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Permisos de cuenta de Google</a>.</li>
+            <li>Eliminar tu cuenta de ruma <strong>no borra</strong> los archivos de Recuerdos ni el respaldo opcional <code>ruma-chat-backup-v1.json</code> que ya estén guardados en tu Google Drive personal para evitar pérdida accidental de tu información.</li>
+            <li>Si deseas eliminar esas carpetas/copias o revocar el acceso de ruma, puedes hacerlo directamente desde tu Google Drive y desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Permisos de cuenta de Google</a>.</li>
+            <li>El historial local de mensajes almacenado en tu dispositivo (<em>local-first</em>) puede eliminarse en cualquier momento borrando los datos de la aplicación o desinstalándola.</li>
           </ul>
         </section>
 
