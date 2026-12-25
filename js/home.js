@@ -83,7 +83,9 @@ void main(){
   let W = 0, H = 0;
   const still = () => { if (calm && draw) draw(20, 0, 0, 0, 0); };
   const resize = () => {
-    W = root.clientWidth; H = window.innerHeight;
+    const w = root.clientWidth, h = canvas.clientHeight || window.innerHeight;
+    if (w === W && h === H) return; // la barra de Safari no cuenta como cambio de tamano
+    W = w; H = h;
     const k = Math.min(devicePixelRatio || 1, 1.5) * 0.7;
     canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
     if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
@@ -172,6 +174,14 @@ void main(){
     el.style.visibility = o < 0.02 ? 'hidden' : 'visible';
     el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
   };
+  // En la portada, el telefono baja lo justo para que el ajolote quepa bajo el encabezado
+  let drop = 0;
+  const measure = () => {
+    const w = phone.offsetWidth;
+    drop = Math.max(0, 78 + w * 0.815 + (W < 820 ? 0 : H * 0.03) - phone.offsetTop);
+  };
+  measure();
+  window.addEventListener('resize', measure);
   let px = 0, py = 0, ax = 0, ay = 0, sx = null, sy = 0, vx = 0, vy = 0, time = 0, last = performance.now(), lastY = scrollY, speed = 0, on = true, t = null, shotNow = 0;
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     window.addEventListener('pointermove', (e) => { ax = (e.clientX / W) * 2 - 1; ay = 1 - (e.clientY / H) * 2; }, { passive: true });
@@ -191,7 +201,7 @@ void main(){
     const goalT = Math.max(0, -jr.top / H);
     t = t === null ? goalT : damp(t, goalT, 9, dt);
     const b = (t - BEAT0) / STEP, lastB = beats.length - 1;
-    const mobile = W < 820;
+    const mobile = W < 820 && H > 520;
     if (draw) draw(time + 20, px, py, (scrollY / H) * 0.42, clamp(speed * 0.7 + Math.sin(clamp(t / BEAT0) * Math.PI) * 0.8));
 
     if (live) {
@@ -209,7 +219,7 @@ void main(){
       const side = lerp(1, path, go);
       const turn = Math.sin(mix * Math.PI) * go + Math.sin(go * Math.PI);
       const x = mobile ? side * W * 0.03 * go : side * Math.min(W * 0.21, 330);
-      const y = (1 - go) * H * (mobile ? 0.1 : 0.235) + Math.sin(time * 0.8) * 6;
+      const y = (1 - go) * drop + Math.sin(time * 0.8) * 6;
       const ry = -side * lerp(14, mobile ? 15 : 25, go) + px * 7;
       const rx = 4 - py * 5 + turn * 7;
       phone.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${(-turn * 190).toFixed(0)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(side * lerp(0, 2.5, go)).toFixed(2)}deg)`;

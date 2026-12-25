@@ -1,5 +1,6 @@
 /* ruma — portada inmersiva. Usa los tokens de styles.css, asi que sigue las 7 paletas y el modo claro. */
-.silk { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.silk { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
+.has-silk main, .has-silk .site-footer { position: relative; z-index: 1; }
 .has-silk body { background: transparent; }
 .home { overflow-x: clip; }
 .home .container { width: 100%; max-width: 1480px; padding-inline: clamp(1.25rem, 5.5vw, 6rem); }
@@ -22,7 +23,7 @@
 .star-slot { display: none; width: 26px; height: 26px; flex: none; }
 
 /* ---------- Recorrido ---------- */
-.beat { padding: 3.5rem clamp(1.25rem, 5.5vw, 6rem); }
+.beat { --gut: max(clamp(1.25rem, 5.5vw, 6rem), calc((100vw - 1480px) / 2 + 6rem)); padding: 3.5rem var(--gut); }
 .beat .say { color: var(--ink-2); font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.55; max-width: 40ch; margin-top: 1.3rem; }
 .beat .name { display: flex; align-items: center; gap: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
 .beat .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
@@ -37,7 +38,7 @@
   .has-js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-top: -72px; overflow: clip; perspective: 1500px; }
   .has-js .beat { position: absolute; padding-block: 0; will-change: transform, opacity; }
   .has-js .beat figure { display: none; }
-  .has-js .beat-hero { left: 0; top: 0; bottom: 0; width: 56%; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; z-index: 2; }
+  .has-js .beat-hero { left: 0; top: 0; bottom: 0; width: calc(var(--gut) + min(50%, 740px)); padding-right: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; z-index: 2; }
   .has-js .beat-step { top: 0; bottom: 0; width: 50%; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; }
   .has-js .beat-step:nth-of-type(odd) { right: 0; padding-left: 2vw; }
   .has-js .beat-step:nth-of-type(even) { left: 0; padding-right: 2vw; }
@@ -144,16 +145,70 @@
 @media (max-width: 819px) {
   .guide-star svg { width: 24px; height: 24px; left: -12px; top: -12px; }
 }
-@media (max-width: 819px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 819px) and (min-height: 521px) and (prefers-reduced-motion: no-preference) {
   .has-js .device { --w: min(214px, 23vh); top: 37%; margin-top: calc(var(--w) * -1.05); }
-  .has-js .beat-hero { width: 100%; top: auto; padding: 5.5rem 1.25rem 1.6rem; justify-content: flex-end; background: linear-gradient(transparent, var(--bg-main) 34%); }
+  .has-js .beat-hero { width: 100%; top: auto; padding: 5.5rem var(--gut) 1.6rem; justify-content: flex-end; background: linear-gradient(transparent, var(--bg-main) 34%); }
   .has-js .beat-hero .say { font-size: 0.98rem; margin-top: 0.8rem; }
   .has-js .beat-hero .hero-actions { margin-top: 1.1rem; }
   .has-js .beat-hero .facts { margin-top: 0.9rem; font-size: 0.86rem; }
-  .has-js .beat-step:nth-of-type(n) { width: 100%; top: auto; left: 0; right: auto; height: 35%; justify-content: flex-start; padding-inline: 1.25rem; }
+  .has-js .beat-step:nth-of-type(n) { width: 100%; top: auto; left: 0; right: auto; height: 35%; justify-content: flex-start; padding-inline: var(--gut); }
   .has-js .beat-step h2 { font-size: clamp(1.7rem, 7.8vw, 2.3rem); }
   .has-js .beat-step .name { margin-bottom: 0.45rem; }
   .has-js .beat-step .say { margin-top: 0.6rem; font-size: 0.97rem; }
   .has-js .beat-step .hero-actions { margin-top: 0.9rem; }
 }
 @media (max-width: 480px) { .has-js .beat-hero .btn-lg { padding-inline: 1.15rem; font-size: 0.95rem; } }
+
+/* Version sin animacion */
+:is(html.calm, html:not(.has-js)) .beat-hero { display: grid; align-content: center; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
+:is(html.calm, html:not(.has-js)) .beat-hero figure { position: relative; margin: 10rem auto 0; }
+:is(html.calm, html:not(.has-js)) .beat-hero figure::before { content: ""; position: absolute; left: -14%; width: 128%; aspect-ratio: 1000 / 637; bottom: calc(100% - 14px); background: url("../assets/ajolote.webp") center / contain no-repeat; }
+@media (min-width: 820px) {
+  :is(html.calm, html:not(.has-js)) .beat-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 4vw; }
+  :is(html.calm, html:not(.has-js)) .beat-hero > * { grid-column: 1; }
+  :is(html.calm, html:not(.has-js)) .beat-hero figure { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+  :is(html.calm, html:not(.has-js)) .stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :is(html.calm, html:not(.has-js)) .beat-hero { grid-column: 1 / -1; }
+  :is(html.calm, html:not(.has-js)) .beat-step { padding: 2rem; }
+  :is(html.calm, html:not(.has-js)) .beat-step { display: flex; flex-direction: column; }
+  :is(html.calm, html:not(.has-js)) .beat-step figure { margin-top: auto; padding-top: 0; }
+  :is(html.calm, html:not(.has-js)) .beat-step h2 { font-size: clamp(1.4rem, 2.2vw, 2.1rem); }
+  :is(html.calm, html:not(.has-js)) .beat-step .say { margin-bottom: 2rem; }
+}
+/* Telefono acostado o ventana baja */
+@media (max-height: 520px) and (min-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .home h1 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); }
+  .has-js .beat-hero .say, .has-js .beat-step .say { font-size: 0.94rem; margin-top: 0.7rem; }
+  .has-js .beat-hero .hero-actions { margin-top: 0.9rem; } .has-js .beat-hero .facts { display: none; }
+  .has-js .beat .name { margin-bottom: 0.4rem; }
+  .has-js .beat-step h2 { font-size: 1.7rem; }
+  .has-js .device { --w: 33vh; top: 58%; }
+}
+
+@media (max-width: 960px) {
+  .home .nav-links { display: none; }
+  .home .mobile-menu-btn { display: inline-flex; }
+}
+@media (max-width: 480px) {
+  .home .beat-hero .hero-actions { flex-wrap: nowrap; gap: 0.55rem; }
+  .home .beat-hero .btn-lg { padding-inline: 1rem; font-size: 0.92rem; white-space: nowrap; }
+}
+@media (max-width: 819px) and (max-height: 700px) and (min-height: 521px) and (prefers-reduced-motion: no-preference) {
+  .has-js .beat-hero { padding-bottom: 1.2rem; }
+  .has-js .beat-hero h1 { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
+  .has-js .beat-hero .say { font-size: 0.93rem; }
+  .has-js .beat-hero .facts { display: none; }
+}
+@media (max-width: 819px) and (max-height: 620px) and (min-height: 521px) and (prefers-reduced-motion: no-preference) {
+  .has-js .device { --w: 27vw; top: 39%; }
+  .has-js .beat-hero .name { position: absolute; top: 3.4rem; font-size: 0; }
+  .has-js .beat-step:nth-of-type(n) { height: 38%; }
+}
+@media (min-width: 820px) {
+  :is(html.calm, html:not(.has-js)) .beat-hero { grid-template-rows: 1fr repeat(5, auto) 1fr; align-content: stretch; }
+  :is(html.calm, html:not(.has-js)) .beat-hero > :nth-child(1) { grid-row: 2; }
+  :is(html.calm, html:not(.has-js)) .beat-hero figure { grid-row: 1 / -1; }
+  :is(html.calm, html:not(.has-js)) .beat-step figure { width: min(100%, 230px); }
+  :is(html.calm, html:not(.has-js)) .beat-step .say { margin-bottom: 1.4rem; }
+  :is(html.calm, html:not(.has-js)) .beat-step .hero-actions { margin: 0 0 1.4rem; }
+}

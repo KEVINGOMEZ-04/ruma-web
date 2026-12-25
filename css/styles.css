@@ -4193,3 +4193,25 @@ code {
 
 /* Paginas legales sin indice lateral (seguridad-infantil.html) */
 .legal-layout:not(:has(aside)) { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+
+/* Control de animaciones */
+.motion-switch { all: unset; cursor: pointer; font-size: 0.86rem; color: inherit; opacity: 0.75; text-decoration: underline; text-underline-offset: 4px; padding: 0.6rem 0; }
+.motion-switch:hover { opacity: 1; }
+.motion-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.motion-tip { position: fixed; z-index: 60; left: 50%; bottom: max(1.1rem, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: 0.5rem; width: max-content; max-width: calc(100vw - 1.6rem); padding: 0.45rem 0.45rem 0.45rem 1.2rem; border-radius: 999px; background: #fff; color: #12071f; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); font-size: 0.93rem; line-height: 1.25; }
+.motion-tip p { margin: 0; color: inherit; font-size: inherit; }
+.motion-tip button { all: unset; box-sizing: border-box; cursor: pointer; flex: none; min-height: 44px; padding: 0 1.15rem; border-radius: 999px; background: #12071f; color: #fff; font-weight: 650; display: grid; place-items: center; }
+.motion-tip button:last-child { background: none; color: inherit; padding: 0 0.8rem; }
+.motion-tip button:focus-visible { outline: 2px solid #7c2bff; outline-offset: 2px; }
+@media (max-width: 480px) { .motion-tip { border-radius: 24px; padding-left: 1rem; font-size: 0.88rem; } }
+
+@media (max-width: 960px) { .legal-layout { grid-template-columns: minmax(0, 1fr); } .legal-layout > * { min-width: 0; } .legal-content { overflow-wrap: anywhere; } }
+@media (max-width: 960px) { .legal-layout { padding-inline: clamp(1.25rem, 5vw, 2.5rem); } }
+@media (max-width: 700px) {
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; box-sizing: border-box; }
+  .data-table thead { display: none; }
+  .data-table tr { padding: 1rem 1.1rem; border-bottom: 1px solid var(--line, rgba(148, 163, 184, 0.2)); }
+  .data-table tr:last-child { border-bottom: 0; }
+  .data-table td { padding: 0.35rem 0; border: 0; }
+  .data-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.7; }
+}
