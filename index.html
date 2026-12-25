@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F1422" />
-  <title>ruma — Descubre • Comparte • Conecta</title>
-  <meta name="description" content="ruma v1.3.3 es el refugio digital privado para grupos de amigos, parejas y familias: Cartelera de Cine en Colombia, Compatibilidad de Gustos, 7 paletas de color, Chat local-first con respaldo opcional en Google Drive, Apartado de Parejas y Modo Fiesta Multi-Teléfono WebGL." />
+  <title>ruma: un espacio privado para amigos y parejas</title>
+  <meta name="description" content="ruma es un espacio privado para tus amigos y tu pareja: planes con responsables, recuerdos en tu Google Drive, cartelera de cine en Colombia, chat y Modo Fiesta. Gratis para empezar y sin anuncios." />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ruma — Descubre • Comparte • Conecta" />
-  <meta property="og:description" content="Cartelera de Cine en Colombia, Compatibilidad de Gustos, 7 paletas de color, Chat local-first, Apartado de Parejas y Modo Fiesta Multi-Teléfono WebGL sincronizado en la mesa." />
-  <meta property="og:image" content="assets/ruma_icon_512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:title" content="ruma: un espacio privado para amigos y parejas" />
+  <meta property="og:description" content="ruma es un espacio privado para tus amigos y tu pareja: planes con responsables, recuerdos en tu Google Drive, cartelera de cine en Colombia, chat y Modo Fiesta. Gratis para empezar y sin anuncios." />
+  <meta property="og:image" content="https://ruma.kovex.studio/assets/og-ruma.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="assets/ruma_icon_192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="canonical" href="https://ruma.kovex.studio/" />
+  <script>(function(d){d.classList.add("has-js");try{d.dataset.theme=localStorage.getItem("ruma_web_theme_v2")||"dark";d.dataset.palette=localStorage.getItem("ruma_web_palette_v1")||"indigo"}catch(e){}})(document.documentElement)</script>
 </head>
-<body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
+<body class="home">
+  
   <!-- Navegación principal -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -37,7 +37,6 @@
         <a href="#novedades">Novedades</a>
         <a href="#modo-fiesta" class="nav-link-party">Modo Fiesta</a>
         <a href="#parejas">Parejas</a>
-        <a href="#recorrido">Recorrido</a>
         <a href="#pantallazos">Pantallas</a>
         <a href="#planes">Planes</a>
         <a href="privacidad.html">Privacidad</a>
@@ -72,129 +71,83 @@
 
   <main>
     <!-- 1. HERO CON ESCENARIO 3D INTERACTIVO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-rule" aria-hidden="true"></span>
-            <span>Descubre · Comparte · Conecta · v1.3.3</span>
-          </div>
-
+    <div class="journey" id="recorrido">
+      <div class="stage">
+        <div class="beat beat-hero">
+          <p class="name"><span class="star-slot"></span>Versión 1.3.3</p>
           <h1>Un espacio privado para las personas que importan.</h1>
-
-          <p class="hero-lead">
-            <strong>ruma</strong> reúne tu grupo de amigos y tu espacio privado de pareja en refugios separados: salidas próximas con recordatorios anti-spam, recuerdos HD en Google Drive, <strong>Cartelera de Cine en Colombia</strong>, <strong>Compatibilidad de Gustos</strong>, <strong>Chat local-first</strong> con copia opcional en Drive, <strong>7 paletas de color</strong> y <strong>Modo Fiesta Multi-Teléfono WebGL</strong>.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#modo-fiesta" class="btn btn-accent">
-              <span>Probar Modo Fiesta en vivo</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </a>
-            <a href="#novedades" class="btn btn-secondary">Ver novedades v1.3</a>
+          <p class="say">Tu grupo de amigos y tu pareja, cada uno en su propio refugio. Planes, recuerdos, cine y chat, solo con quienes tú invites.</p>
+          <div class="hero-actions">
+            <a href="#novedades" class="btn btn-primary btn-lg">Ver novedades</a>
+            <a href="#modo-fiesta" class="btn btn-secondary btn-lg">Probar Modo Fiesta</a>
           </div>
-
-          <div class="hero-meta">
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              Gratis para empezar
-            </span>
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              Android, iOS y Web
-            </span>
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-              Solo por invitación
-            </span>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="hero-metric">
-              <strong>Amigos + Pareja</strong>
-              <span>Espacios y mazos aislados</span>
-            </div>
-            <div class="hero-metric">
-              <strong>7 paletas</strong>
-              <span>Claro y Oscuro · Google Drive HD</span>
-            </div>
-            <div class="hero-metric">
-              <strong>0 anuncios</strong>
-              <span>Sin algoritmos ni feeds públicos</span>
-            </div>
-          </div>
+          <p class="facts">Gratis para empezar · Sin anuncios · Solo por invitación</p>
+          <figure><img src="assets/screens/screen-home.webp" alt="Inicio de un grupo en ruma" width="780" height="1688" /></figure>
         </div>
-
-        <!-- Escenario 3D interactivo con pantallas reales -->
-        <div class="hero-stage" aria-label="Vista previa interactiva de ruma">
-          <div class="showcase-tabs" role="tablist" aria-label="Cambiar pantalla de vista previa">
-            <button type="button" class="showcase-tab active" data-hero-screen="home" role="tab" aria-selected="true">Inicio</button>
-            <button type="button" class="showcase-tab" data-hero-screen="activities" role="tab" aria-selected="false">Planes</button>
-            <button type="button" class="showcase-tab" data-hero-screen="memories" role="tab" aria-selected="false">Recuerdos</button>
-            <button type="button" class="showcase-tab" data-hero-screen="series" role="tab" aria-selected="false">Series</button>
-            <button type="button" class="showcase-tab" data-hero-screen="chat" role="tab" aria-selected="false">Chat 2.0</button>
-          </div>
-
-          <div class="stage-cluster" id="hero-stage-cluster">
-            <div class="stage-aura" aria-hidden="true"></div>
-
-            <div class="stage-tilt-group" id="hero-tilt-group">
-              <button type="button" class="stage-peek stage-peek-left" data-peek-screen="activity-detail" aria-label="Ver pantalla de responsabilidades">
-                <img src="assets/screens/screen-activity-detail.webp" alt="Vista de responsabilidades en ruma" width="196" height="424" />
-              </button>
-
-              <div class="device-bezel">
-                <div class="device-viewport" id="hero-phone-viewport">
-                  <img id="hero-phone-img" src="assets/screens/screen-home.webp" alt="Pantalla principal de un grupo en ruma" width="390" height="844" />
-                  <button type="button" class="device-zoom-btn" id="hero-zoom-btn" data-open-lightbox="home" aria-label="Ampliar pantallazo">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
-                    Ampliar
-                  </button>
-                </div>
-              </div>
-
-              <button type="button" class="stage-peek stage-peek-right" data-peek-screen="movies" aria-label="Ver pantalla de club de películas">
-                <img src="assets/screens/screen-movies.webp" alt="Vista de club de películas en ruma" width="196" height="424" />
-              </button>
-            </div>
-
-            <!-- Etiquetas contextuales táctiles -->
-            <div class="stage-float stage-float-top" aria-hidden="true">
-              <span class="stage-float-ico">🔔</span>
-              <div>
-                <div>Cine · En 2 días</div>
-                <span class="stage-float-sub">Alerta de salida próxima</span>
-              </div>
-            </div>
-
-            <button type="button" class="stage-float stage-float-bottom" id="hero-copy-code" aria-label="Copiar código de ejemplo RUMA26">
-              <span class="stage-float-ico">🔑</span>
-              <div style="text-align:left;">
-                <div>Código <span class="stage-float-code">RUMA26</span></div>
-                <span class="stage-float-sub">Toca para copiar · Privado</span>
-              </div>
-            </button>
+        <section class="beat beat-step">
+          <p class="name"><span class="star-slot"></span>Planes</p>
+          <h2>Que el plan sí se haga.</h2>
+          <p class="say">Fecha, cuenta regresiva y responsables. ruma le recuerda al grupo sin saturarlo, máximo tres veces por salida.</p>
+          <figure><img src="assets/screens/screen-activities.webp" alt="Planes en ruma" width="780" height="1688" loading="lazy" /></figure>
+        </section>
+        <section class="beat beat-step">
+          <p class="name"><span class="star-slot"></span>Recuerdos</p>
+          <h2>Tus fotos se quedan contigo.</h2>
+          <p class="say">Los originales se guardan en tu propio Google Drive, y los revives en un calendario junto a salidas y cumpleaños.</p>
+          <figure><img src="assets/screens/screen-memories.webp" alt="Recuerdos en ruma" width="780" height="1688" loading="lazy" /></figure>
+        </section>
+        <section class="beat beat-step">
+          <p class="name"><span class="star-slot"></span>Cultura</p>
+          <h2>Un club para lo que ven, leen y escuchan.</h2>
+          <p class="say">Películas, series, libros y música en una sola lista. Con ruma Extra, también la cartelera de cine de tu ciudad.</p>
+          <figure><img src="assets/screens/screen-movies.webp" alt="Cultura en ruma" width="780" height="1688" loading="lazy" /></figure>
+        </section>
+        <section class="beat beat-step">
+          <p class="name"><span class="star-slot"></span>Chat</p>
+          <h2>Decidan juntos, sin salir de la conversación.</h2>
+          <p class="say">Citen una salida, lancen una encuesta o descubran con un match secreto qué ver hoy.</p><div class="hero-actions"><a href="#pantallazos" class="btn btn-secondary">Ver todas las pantallas</a></div>
+          <figure><img src="assets/screens/screen-chat.webp" alt="Chat en ruma" width="780" height="1688" loading="lazy" /></figure>
+        </section>
+        <div class="device" aria-hidden="true">
+          <div class="device-in">
+            <i></i><i></i><i></i><i></i><i></i>
+            <div class="device-face"><div class="device-screen">
+              <img class="is-on is-first" src="assets/screens/screen-home.webp" alt="" width="780" height="1688" />
+              <img src="assets/screens/screen-activities.webp" alt="" width="780" height="1688" />
+              <img src="assets/screens/screen-memories.webp" alt="" width="780" height="1688" />
+              <img src="assets/screens/screen-movies.webp" alt="" width="780" height="1688" />
+              <img src="assets/screens/screen-chat.webp" alt="" width="780" height="1688" />
+            </div></div>
+            <div class="axo"><img src="assets/ajolote.webp" alt="" width="1000" height="637" /></div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- 2. NOVEDADES RECIENTES DE RUMA (v1.2.3 – v1.3.3) INTERACTIVAS -->
     <section class="section section-alt" id="novedades">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Lo último en ruma · v1.3.3</div>
-          <h2>Del salto v1.2.3 a v1.3.3: cine, afinidad, 7 paletas y chat local-first.</h2>
-          <p>Probamos cada mejora en la vida real antes de lanzarla. Interactúa aquí mismo con las funciones integradas en la última versión publicada.</p>
+        <div class="section-head">
+          <h2>Lo nuevo en la 1.3.3.</h2>
+          <p>Todo lo que llegó desde la 1.2.3. Elige una novedad y pruébala aquí mismo.</p>
         </div>
 
+        <div class="notes">
+          <div class="notes-list" role="tablist" aria-label="Novedades de la versión">
+            <button type="button" class="note-tab" role="tab" aria-selected="true"><b>Cartelera de cine</b><small>v1.3.1 a v1.3.3</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Compatibilidad de gustos</b><small>v1.2.9 a v1.3.1</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Siete paletas de color</b><small>v1.2.3 y v1.2.8</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Chat y copia en Drive</b><small>v1.2.4 a v1.3.2</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Salidas y recordatorios</b><small>Calendario</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Perfiles y marcos</b><small>Personalización</small></button>
+          </div>
         <div class="whatsnew-grid">
           <!-- Lab 1: Cartelera de Cine en Colombia (ruma Extra) -->
           <article class="feature-lab-card" data-reveal>
             <div class="lab-head">
-              <span class="lab-version">v1.3.1 – v1.3.3 · ruma Extra</span>
-              <h3>Cartelera de Cine Colombia &amp; Planes de Cine</h3>
-              <p>Explora estrenos reales en cines de <strong>21+ ciudades</strong>, salta a tu cadena favorita sin intermediarios y arma planes con formato, sillas, checklist y afinidad del grupo.</p>
+              <span class="lab-version">v1.3.1 a v1.3.3 · ruma Extra</span>
+              <h3>Cartelera de cine</h3>
+              <p>Estrenos reales en más de 21 ciudades de Colombia y cinco cadenas de cine. Elige función y arma el plan con formato, sillas y lista de pendientes. Incluida en ruma Extra.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de Cartelera de Cine en Colombia">
@@ -217,7 +170,7 @@
                   <b id="demo-cinema-title">🎟️ Estreno del jueves · Bogotá</b>
                   <span class="cinema-aff-pill" id="demo-cinema-aff">✨ 91 % afinidad</span>
                 </div>
-                <small id="demo-cinema-sub">5 cadenas disponibles · Abre horarios oficiales en Chrome Custom Tabs.</small>
+                <small id="demo-cinema-sub">5 cadenas disponibles · Abre los horarios oficiales.</small>
                 <div class="cinema-format-tags" aria-hidden="true">
                   <span>IMAX</span>
                   <span>2D Subtitulada</span>
@@ -230,9 +183,9 @@
           <!-- Lab 2: Compatibilidad de Gustos (ruma Extra) -->
           <article class="feature-lab-card" data-reveal data-reveal-delay="1">
             <div class="lab-head">
-              <span class="lab-version">v1.2.9 – v1.3.1 · ruma Extra</span>
-              <h3>Compatibilidad de Gustos ✨</h3>
-              <p>Compara <strong>solo tú</strong> tu afinidad con cada integrante en películas, series, música y libros — incluyendo obras calificadas fuera del grupo de forma anónima.</p>
+              <span class="lab-version">v1.2.9 a v1.3.1 · ruma Extra</span>
+              <h3>Compatibilidad de gustos</h3>
+              <p>Descubre qué tanto coincides con cada integrante en películas, series, música y libros. Solo tú ves el resultado. Incluida en ruma Extra.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de Compatibilidad de Gustos">
@@ -268,9 +221,9 @@
           <!-- Lab 3: 7 Paletas de Color & Ajustes en 7 Bloques -->
           <article class="feature-lab-card" data-reveal data-reveal-delay="2">
             <div class="lab-head">
-              <span class="lab-version">v1.2.3 &amp; v1.2.8 · Apariencia</span>
-              <h3>7 Paletas de Color &amp; Ajustes en 7 Bloques</h3>
-              <p>2 paletas gratis en Claro/Oscuro (<em>Noche Índigo</em> y <em>Rosa Violeta</em>), 5 exclusivas de <strong>ruma Extra</strong> y Ajustes en 7 categorías. <strong>Toca cualquiera para ver toda la web cambiar en vivo.</strong></p>
+              <span class="lab-version">v1.2.3 y v1.2.8</span>
+              <h3>Siete paletas de color</h3>
+              <p>Dos gratis, en claro y oscuro, y cinco más con ruma Extra. Toca una y mira cómo cambia toda esta página.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de las 7 paletas de ruma">
@@ -322,9 +275,9 @@
           <!-- Lab 4: Chat Local-First, Gestos y Respaldo en Drive -->
           <article class="feature-lab-card" data-reveal>
             <div class="lab-head">
-              <span class="lab-version">v1.2.4 – v1.3.2 · Chat 2.0</span>
-              <h3>Chat Local-First, Gestos y Respaldo en Drive</h3>
-              <p>Historial en tu dispositivo con ventana en nube de 7 días, relay multimedia R2 de 14 días, deslizar para responder, <code>@menciones</code>, Bottom Sheet y copia opcional en tu Drive.</p>
+              <span class="lab-version">v1.2.4 a v1.3.2</span>
+              <h3>Chat y copia en Drive</h3>
+              <p>Tu historial vive en tu teléfono. Desliza para responder, menciona a alguien con @ y guarda una copia en tu Google Drive si quieres.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de Chat local-first">
@@ -360,9 +313,9 @@
           <!-- Lab 5: Salidas Próximas y Recordatorios Anti-Spam -->
           <article class="feature-lab-card" data-reveal data-reveal-delay="1">
             <div class="lab-head">
-              <span class="lab-version">Salidas &amp; Calendario</span>
-              <h3>Alertas de salidas próximas y recordatorios anti-spam</h3>
-              <p>Las actividades y planes próximos aparecen en tu Inicio y en el Calendario unificado con cuenta regresiva local y aviso push (máx. 3 avisos con enfriamiento de 30 min).</p>
+              <span class="lab-version">Calendario</span>
+              <h3>Salidas y recordatorios</h3>
+              <p>Lo que viene aparece en tu inicio y en el calendario con cuenta regresiva. Cualquiera puede recordarle al grupo, hasta tres veces y con 30 minutos entre avisos.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de recordatorio de salida">
@@ -389,9 +342,9 @@
           <!-- Lab 6: Perfiles Reales, Degradados Gratis y Marcos -->
           <article class="feature-lab-card" data-reveal data-reveal-delay="2">
             <div class="lab-head">
-              <span class="lab-version">Perfiles &amp; Personalización</span>
-              <h3>Perfiles reales, degradados gratis y marcos</h3>
-              <p>Abre el perfil de cualquier integrante con métricas, historial privado, enlaces y etiquetas oficiales. Degradados predefinidos y marco Ajolote gratis; portadas propias y marcos exclusivos en planes pagos.</p>
+              <span class="lab-version">Personalización</span>
+              <h3>Perfiles y marcos</h3>
+              <p>Mira los gustos y favoritos de cada integrante. Los degradados y el marco Ajolote son gratis; las portadas propias y otros marcos vienen con los planes pagos.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de perfil real">
@@ -435,15 +388,15 @@
           </article>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 3. SIMULADOR INTERACTIVO MODO FIESTA MULTI-TELÉFONO -->
     <section class="party-section" id="modo-fiesta">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Experiencia interactiva · Modo Fiesta v3 WebGL</div>
-          <h2>Pongan los teléfonos sobre la mesa y miren cómo viaja la luz.</h2>
-          <p>El renovado motor de <strong>ruma v1.3.3</strong> combina ondas de luz volumétricas en <strong>WebGL</strong> con dispersión cromática (y respaldo adaptativo), lobby rediseñado con <strong>guía rápida de 4 pasos</strong>, háptica nativa en Android y <strong>cualquier jugador sentado puede girar</strong> para ver el cometa cruzar de borde a borde hasta explotar en supernova y voltear cartas 3D.</p>
+        <div class="section-head">
+          <h2>Pongan los teléfonos sobre la mesa.</h2>
+          <p>De 2 a 8 celulares se vuelven una sola ruleta. La luz salta de pantalla en pantalla hasta elegir a quién le toca la carta. Pruébalo aquí.</p>
         </div>
 
         <div class="party-studio" id="party-studio" data-reveal>
@@ -570,10 +523,9 @@
     <!-- 4. APARTADO EXCLUSIVO DE PAREJAS (CON MINI-EXPERIENCIAS INTERACTIVAS) -->
     <section class="section section-alt" id="parejas">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Dos mundos, cero mezclas</div>
-          <h2>Un refugio íntimo hecho exclusivamente para dos.</h2>
-          <p>Cada cuenta admite hasta <strong>1 espacio de pareja</strong> (máx. 2 integrantes) con dinámicas propias que nunca se mezclan con tus grupos de amigos. Prueba algunas interacciones aquí mismo.</p>
+        <div class="section-head">
+          <h2>Un refugio solo para dos.</h2>
+          <p>Un espacio de pareja por cuenta, que nunca se mezcla con tus grupos de amigos. Toca cada tarjeta para probarla.</p>
         </div>
 
         <div class="couple-grid">
@@ -713,273 +665,33 @@
     </section>
 
     <!-- 5. RECORRIDO VISUAL INTERACTIVO (PANTALLA POR PANTALLA) -->
-    <section class="section" id="recorrido">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Recorrido visual</div>
-          <h2>Así funciona ruma por dentro, pantalla por pantalla.</h2>
-          <p>Selecciona cada paso para explorar el pantallazo real de la aplicación y descubrir cómo se conectan tus espacios.</p>
-        </div>
-
-        <div class="tour-layout">
-          <div class="tour-steps" role="list">
-            <button type="button" class="tour-step active" data-tour-step data-tour-screen="home" aria-expanded="true">
-              <div class="tour-step-head">
-                <span class="tour-step-num">01 · TU REFUGIO</span>
-                <span class="tour-step-tag">Inicio, salidas y fechas</span>
-              </div>
-              <h3>Un hogar privado para amigos y otro solo para tu pareja</h3>
-              <p>Crea 1 grupo de amigos y 1 espacio exclusivo de pareja con código privado de 6 caracteres, alertas de salidas próximas y widget de fechas especiales.</p>
-              <ul class="tour-step-bullets">
-                <li>Accesos claros a Recuerdos y Calendario, Películas, Series, Música, Libros y Planes y Metas.</li>
-                <li>Toca cualquier avatar de miembro para abrir su perfil real con vitrina de favoritos.</li>
-                <li>Sincronización de progreso personal entre tus grupos y roles claros (admin y miembros).</li>
-              </ul>
-            </button>
-
-            <button type="button" class="tour-step" data-tour-step data-tour-screen="activities" aria-expanded="false">
-              <div class="tour-step-head">
-                <span class="tour-step-num">02 · PLANES Y METAS</span>
-                <span class="tour-step-tag">Salidas con recordatorios</span>
-              </div>
-              <h3>Separa salidas con fecha, metas a largo plazo y notas</h3>
-              <p>Cada cita, salida al cine o viaje aparece con su cuenta regresiva real, recordatorios anti-spam al grupo y sincronización directa con el calendario.</p>
-              <ul class="tour-step-bullets">
-                <li>Tres pestañas ordenadas: Metas, Actividades/Salidas y Notas compartidas.</li>
-                <li>Plantillas dedicadas según sea grupo de amigos o espacio de pareja.</li>
-                <li>Filtros rápidos por estado o por tus propias responsabilidades («Mis tareas»).</li>
-              </ul>
-            </button>
-
-            <button type="button" class="tour-step" data-tour-step data-tour-screen="activity-detail" aria-expanded="false">
-              <div class="tour-step-head">
-                <span class="tour-step-num">03 · RESPONSABILIDADES</span>
-                <span class="tour-step-tag">Detalle de actividad</span>
-              </div>
-              <h3>Reparte qué hace cada persona para que el plan suceda</h3>
-              <p>Asigna responsabilidades reales (boletas, transporte, hora de encuentro) con fecha límite y observa el progreso completarse automáticamente.</p>
-              <ul class="tour-step-bullets">
-                <li>Estados de organización: Planeando, Confirmada, En curso y Completada.</li>
-                <li>Avatar y nombre de cada responsable para evitar confusiones en el chat.</li>
-                <li>Citación directa de la actividad dentro de la conversación del grupo.</li>
-              </ul>
-            </button>
-
-            <button type="button" class="tour-step" data-tour-step data-tour-screen="memories" aria-expanded="false">
-              <div class="tour-step-head">
-                <span class="tour-step-num">04 · RECUERDOS Y CALENDARIO</span>
-                <span class="tour-step-tag">Subcarpetas Google Drive</span>
-              </div>
-              <h3>Álbumes HD en subcarpetas separadas dentro de tu Drive</h3>
-              <p>Revive cada momento en el calendario mensual unificado o en la línea de tiempo. Dentro de tu carpeta privada <code>Ruma 🌷</code>, cada espacio propio crea su subcarpeta independiente.</p>
-              <ul class="tour-step-bullets">
-                <li>Jerarquía limpia: <code>Ruma 🌷 / Nombre del espacio / Título - Fecha</code> (scope mínimo <code>drive.file</code>).</li>
-                <li>Tu carpeta raíz nunca se comparte: cada espacio comparte únicamente su propia subcarpeta.</li>
-                <li>Cargas reanudables en segundo plano, portada separada, nota de voz y canción vinculada.</li>
-              </ul>
-            </button>
-
-            <div class="tour-step" data-tour-step data-tour-screen="movies" role="button" tabindex="0" aria-expanded="false">
-              <div class="tour-step-head">
-                <span class="tour-step-num">05 · CULTURA EN GRUPO</span>
-                <span class="tour-step-tag">Películas, Series, Libros y Música</span>
-              </div>
-              <h3>Un club privado para todo lo que ven, leen y escuchan</h3>
-              <p>Busca títulos al instante en TMDb, Google Books, Open Library e iTunes. Cada integrante marca su avance, califica y destaca sus favoritos en su perfil.</p>
-              <div class="tour-subpills" aria-label="Ver módulos de entretenimiento">
-                <button type="button" class="tour-subpill active" data-sub-screen="movies">Películas</button>
-                <button type="button" class="tour-subpill" data-sub-screen="series">Series</button>
-                <button type="button" class="tour-subpill" data-sub-screen="books">Libros</button>
-                <button type="button" class="tour-subpill" data-sub-screen="music">Música</button>
-              </div>
-              <ul class="tour-step-bullets">
-                <li>Películas y series con seguimiento episodio por episodio y promedio grupal.</li>
-                <li><strong>Cartelera de Cine en Colombia</strong> (5 cadenas, 21+ ciudades) y <strong>Compatibilidad de Gustos ✨</strong> en <strong>ruma Extra</strong>.</li>
-                <li>Biblioteca de libros con barra de páginas leídas y reseñas por persona.</li>
-                <li>Playlist colaborativa con avances de 30s, letras y enlaces a Spotify, YouTube y Apple Music.</li>
-              </ul>
-            </div>
-
-            <button type="button" class="tour-step" data-tour-step data-tour-screen="chat" aria-expanded="false">
-              <div class="tour-step-head">
-                <span class="tour-step-num">06 · CHAT 2.0 INTERACTIVO</span>
-                <span class="tour-step-tag">Local-first, citas y juegos</span>
-              </div>
-              <h3>Conversa citando recuerdos y decide qué ver jugando</h3>
-              <p>Arquitectura <strong>local-first</strong> con historial en tu dispositivo, deslizar para responder, menú <strong>Bottom Sheet multi-tema</strong>, <code>@menciones</code>, galería del chat y dinámicas en vivo.</p>
-              <ul class="tour-step-bullets">
-                <li>4 dinámicas en el chat: «¿Qué vemos hoy?» con Match secreto en pareja, Encuestas, «¿Quién es más probable?» con corona animada y Pregunta con Velo cristal esmerilado.</li>
-                <li>Relay multimedia en <strong>Cloudflare R2 (14 días)</strong> y <strong>copia opcional en tu Google Drive</strong> (<code>ruma-chat-backup-v1.json</code>).</li>
-                <li>Mazos separados estrictamente entre grupos de amigos y espacios de pareja.</li>
-              </ul>
-            </button>
-          </div>
-
-          <div class="tour-sticky" data-reveal>
-            <div class="device-bezel device-bezel-lg">
-              <div class="device-viewport" id="tour-phone-viewport">
-                <img id="tour-phone-img" src="assets/screens/screen-home.webp" alt="Vista real de ruma" width="390" height="844" />
-                <button type="button" class="device-zoom-btn" id="tour-zoom-btn" data-open-lightbox="home" aria-label="Ver en pantalla completa">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
-                  Ver grande
-                </button>
-              </div>
-            </div>
-
-            <div class="tour-caption-card">
-              <div class="tour-caption-top">
-                <span class="tour-caption-title" id="tour-cap-title">Tu refugio privado en un toque</span>
-                <div class="tour-nav-controls">
-                  <button type="button" class="tour-nav-btn" id="tour-prev-btn" aria-label="Paso anterior">←</button>
-                  <button type="button" class="tour-nav-btn" id="tour-next-btn" aria-label="Paso siguiente">→</button>
-                </div>
-              </div>
-              <p class="tour-caption-text" id="tour-cap-text">
-                Portada personalizada, alerta viva de salidas próximas, fechas especiales, código privado de 6 caracteres (RUMA26), miembros clicables con perfil real y accesos directos a los 6 módulos.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- 6. GALERÍA COMPLETA DE PANTALLAZOS REALES -->
-    <section class="section section-alt" id="pantallazos">
-      <div class="container">
-        <div class="gallery-head-row" data-reveal>
-          <div class="section-head">
-            <div class="section-overline">Capturas reales de la app</div>
-            <h2>Explora todas las pantallas de ruma.</h2>
-            <p>Toca cualquier captura para abrirla a pantalla completa con su descripción.</p>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filtrar capturas por categoría">
-            <button type="button" class="filter-pill active" data-gallery-filter="all" aria-pressed="true">Todas (9)</button>
-            <button type="button" class="filter-pill" data-gallery-filter="org" aria-pressed="false">Organización</button>
-            <button type="button" class="filter-pill" data-gallery-filter="media" aria-pressed="false">Entretenimiento</button>
-            <button type="button" class="filter-pill" data-gallery-filter="social" aria-pressed="false">Recuerdos y Chat</button>
-          </div>
-        </div>
-
-        <div class="screens-grid" data-reveal>
-          <article class="screen-card" data-screen-cat="org">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="home" aria-label="Ampliar Inicio del grupo">
-              <img src="assets/screens/screen-home.webp" alt="Pantalla Inicio del grupo en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Inicio</div>
-              <h3>Hub del espacio</h3>
-              <p>Código privado, salidas próximas, perfiles de miembros y 6 módulos.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="org">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="activities" aria-label="Ampliar Planes y Metas">
-              <img src="assets/screens/screen-activities.webp" alt="Pantalla Planes y Metas en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Organización</div>
-              <h3>Planes y Metas</h3>
-              <p>Salidas próximas, recordatorios anti-spam, metas y notas compartidas.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="org">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="activity-detail" aria-label="Ampliar Detalle de actividad">
-              <img src="assets/screens/screen-activity-detail.webp" alt="Pantalla Detalle de actividad en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Organización</div>
-              <h3>Responsabilidades</h3>
-              <p>Tareas asignadas por persona, fechas límite y progreso automático.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="social">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="memories" aria-label="Ampliar Recuerdos y Calendario">
-              <img src="assets/screens/screen-memories.webp" alt="Pantalla Recuerdos en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Google Drive</div>
-              <h3>Recuerdos y calendario</h3>
-              <p>Calendario unificado de fotos, salidas y fechas + subcarpeta Drive.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="media">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="movies" aria-label="Ampliar Club de Películas">
-              <img src="assets/screens/screen-movies.webp" alt="Pantalla Películas en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Entretenimiento</div>
-              <h3>Club de Películas</h3>
-              <p>Búsqueda TMDb, estado por persona, promedio grupal y Match en chat.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="media">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="series" aria-label="Ampliar Centro de Series">
-              <img src="assets/screens/screen-series.webp" alt="Pantalla Series en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Entretenimiento</div>
-              <h3>Centro de Series</h3>
-              <p>Avance por temporada y episodio, reseñas sin spoilers y maratones.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="media">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="books" aria-label="Ampliar Biblioteca de Libros">
-              <img src="assets/screens/screen-books.webp" alt="Pantalla Libros en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Entretenimiento</div>
-              <h3>Biblioteca de Libros</h3>
-              <p>Avance por página, calificaciones y lecturas recomendadas en grupo.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="media">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="music" aria-label="Ampliar Música compartida">
-              <img src="assets/screens/screen-music.webp" alt="Pantalla Música en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Entretenimiento</div>
-              <h3>Playlist colaborativa</h3>
-              <p>Dedicatorias, avances de 30s, letras y enlaces a Spotify, YouTube y Apple.</p>
-            </div>
-          </article>
-
-          <article class="screen-card" data-screen-cat="social">
-            <button type="button" class="screen-thumb-btn" data-open-lightbox="chat" aria-label="Ampliar Chat 2.0">
-              <img src="assets/screens/screen-chat.webp" alt="Pantalla Chat contextual en ruma" width="390" height="844" />
-              <span class="screen-zoom-hint">Ampliar</span>
-            </button>
-            <div class="screen-card-info">
-              <div class="screen-card-kicker">Comunicación</div>
-              <h3>Chat 2.0 interactivo</h3>
-              <p>Citas de recuerdos y planes, encuestas, Match secreto, fotos y audios.</p>
-            </div>
-          </article>
-        </div>
+    <section class="section" id="pantallazos">
+      <div class="container reel-head">
+        <h2>Mírala por dentro.</h2>
+        <div class="reel-nav"><button type="button" class="icon-btn" data-reel="-1" aria-label="Pantalla anterior">←</button><button type="button" class="icon-btn" data-reel="1" aria-label="Pantalla siguiente">→</button></div>
       </div>
+      <ul class="reel" tabindex="0" aria-label="Pantallas de ruma">
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="home" aria-label="Ampliar Inicio del grupo"><img src="assets/screens/screen-home.webp" alt="Inicio del grupo en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Inicio del grupo</h3><p>Salidas próximas, fechas especiales y tu gente.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="activities" aria-label="Ampliar Planes y metas"><img src="assets/screens/screen-activities.webp" alt="Planes y metas en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Planes y metas</h3><p>Cuenta regresiva y responsables.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="activity-detail" aria-label="Ampliar Una salida al detalle"><img src="assets/screens/screen-activity-detail.webp" alt="Una salida al detalle en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Una salida al detalle</h3><p>Función, sillas y quién lleva qué.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="memories" aria-label="Ampliar Recuerdos y calendario"><img src="assets/screens/screen-memories.webp" alt="Recuerdos y calendario en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Recuerdos y calendario</h3><p>Fotos, salidas y cumpleaños por mes.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="movies" aria-label="Ampliar Películas"><img src="assets/screens/screen-movies.webp" alt="Películas en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Películas</h3><p>Mi lista y En cines, con calificaciones.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="series" aria-label="Ampliar Series"><img src="assets/screens/screen-series.webp" alt="Series en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Series</h3><p>Avance por capítulo y temporada.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="books" aria-label="Ampliar Libros"><img src="assets/screens/screen-books.webp" alt="Libros en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Libros</h3><p>Páginas leídas y reseñas.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="music" aria-label="Ampliar Música"><img src="assets/screens/screen-music.webp" alt="Música en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Música</h3><p>Playlist compartida, con dedicatorias.</p></div></li>
+        <li class="reel-item"><button type="button" class="reel-shot" data-open-lightbox="chat" aria-label="Ampliar Chat"><img src="assets/screens/screen-chat.webp" alt="Chat en ruma" width="780" height="1688" loading="lazy" /></button><div><h3>Chat</h3><p>Citas, reacciones y menciones.</p></div></li>
+      </ul>
     </section>
 
     <!-- 7. CASOS DE USO REALES -->
     <section class="section" id="casos-de-uso">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Pensado para la vida real</div>
-          <h2>Un refugio que se adapta a cada vínculo.</h2>
-          <p>Ni gestor corporativo frío ni red social ruidosa: hecho para grupos cercanos que de verdad salen, viajan, ven cine y guardan recuerdos.</p>
+        <div class="section-head">
+          <h2>Para la gente con la que sí sales.</h2>
+          <p>Grupos cercanos que viajan, van a cine y guardan recuerdos.</p>
         </div>
 
         <div class="usecases-grid" data-reveal>
@@ -1025,16 +737,15 @@
     <!-- 8. 4 PLANES OFICIALES (ACTUALIZADOS A v1.3.3) -->
     <section class="section section-alt" id="planes">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Transparente y sin anuncios</div>
-          <h2>4 planes pensados para tu pareja, tus amigos o ambos.</h2>
-          <p>Empieza gratis con <strong>ruma Basic</strong> y mejora exactamente el espacio que usas — con verificación segura vía Google Play Billing.</p>
+        <div class="section-head">
+          <h2>Empieza gratis.</h2>
+          <p>Mejora solo el espacio que usas: tu pareja, tus amigos o ambos.</p>
         </div>
 
         <div class="plans-grid" data-reveal>
           <article class="plan-card">
             <div class="plan-top">
-              <h3 class="plan-name">🌱 ruma Basic</h3>
+              <h3 class="plan-name">ruma Basic</h3>
               <span class="plan-tag success">Gratis</span>
             </div>
             <div class="plan-price">$0 <small>/ siempre</small></div>
@@ -1061,7 +772,7 @@
 
           <article class="plan-card">
             <div class="plan-top">
-              <h3 class="plan-name">💕 ruma Parejas</h3>
+              <h3 class="plan-name">ruma Parejas</h3>
               <span class="plan-tag rose">Solo Pareja</span>
             </div>
             <div class="plan-price">$5.000 <small>COP / mes</small></div>
@@ -1088,7 +799,7 @@
 
           <article class="plan-card">
             <div class="plan-top">
-              <h3 class="plan-name">✨ ruma Plus</h3>
+              <h3 class="plan-name">ruma Plus</h3>
               <span class="plan-tag">Para Grupos</span>
             </div>
             <div class="plan-price">$8.000 <small>COP / mes</small></div>
@@ -1115,7 +826,7 @@
 
           <article class="plan-card featured">
             <div class="plan-top">
-              <h3 class="plan-name">👑 ruma Extra</h3>
+              <h3 class="plan-name">ruma Extra</h3>
               <span class="plan-tag">Fusión Total</span>
             </div>
             <div class="plan-price">$11.000 <small>COP / mes</small></div>
@@ -1149,10 +860,9 @@
 
     <!-- 9. PREGUNTAS FRECUENTES Y SEGURIDAD -->
     <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="section-overline">Privacidad y soporte</div>
-          <h2>Respuestas claras sobre ruma, tus datos y tu seguridad.</h2>
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2>Preguntas frecuentes.</h2>
         </div>
 
         <div class="faq-list" data-reveal>
@@ -1240,16 +950,15 @@
     </section>
 
     <!-- 10. CTA FINAL -->
-    <section class="section section-alt">
+    <section class="section finale">
       <div class="container">
-        <div class="cta-band" data-reveal>
+        <div class="finale-card">
+          <img class="axo-end" src="assets/ajolote.webp" alt="Ajolote, la mascota de ruma" width="1000" height="637" loading="lazy" />
+          <h2>¿Una idea para ruma?</h2>
+          <p>Cada versión sale de lo que nos cuentan grupos y parejas. Escríbenos cuando quieras.</p>
           <div>
-            <h2>¿Tienes dudas, sugerencias o ideas para ruma?</h2>
-            <p>Construimos ruma escuchando de cerca a cada grupo y pareja. Escríbenos cuando quieras.</p>
-          </div>
-          <div class="cta-band-actions">
-            <a href="#modo-fiesta" class="btn btn-primary">Volver al Modo Fiesta</a>
-            <a href="mailto:kovex.apps@gmail.com?subject=Contacto%20ruma" class="btn btn-secondary">Escribirnos</a>
+            <a href="mailto:kovex.apps@gmail.com?subject=Contacto%20ruma" class="btn btn-primary btn-lg">Escribirnos</a>
+            <a href="https://kovex.studio" class="btn btn-secondary btn-lg">Conocer Kovex Studio</a>
           </div>
         </div>
       </div>
@@ -1329,5 +1038,6 @@
 
   <script src="js/main.js" defer></script>
   <script src="js/party-demo.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 </html>

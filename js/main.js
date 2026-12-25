@@ -149,6 +149,7 @@
 
   /* ── Fondo Ambiental Cósmico (port ligero de ruma-app) ───────────────── */
   function initCosmicBackground() {
+    if (document.body.classList.contains('home')) return; // la portada usa js/home.js
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
     const canvas = document.createElement('canvas');

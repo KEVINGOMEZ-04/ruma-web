@@ -38,3 +38,8 @@ Una vez conectes tu dominio (`https://tudominio.com`):
 - **Política de Privacidad**: `https://tudominio.com/privacidad.html`
 - **Términos y Condiciones**: `https://tudominio.com/terminos.html`
 - **Eliminación de cuenta y datos (Play Store)**: `https://tudominio.com/eliminar-cuenta.html`
+
+## Portada inmersiva
+- `js/home.js` y `css/home.css` (sin dependencias ni compilación): fondo de olas, ajolote, teléfono 3D, notas de la versión y carrusel.
+- El fondo lee `--primary-solid`, `--accent` y `--bg-main`, así que sigue las 7 paletas y el modo claro.
+- Para una nueva versión, edita `.notes` en `index.html` (una `.note-tab` por cada `.feature-lab-card`).
