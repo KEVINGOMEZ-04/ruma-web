@@ -4190,3 +4190,6 @@ code {
   .hero::before, .hero::after, .stage-aura, .plan-card.featured::before { animation: none; }
 }
 @media (max-width: 720px) { .hero::before { width: 320px; height: 320px; } .hero::after { width: 260px; height: 260px; } }
+
+/* Paginas legales sin indice lateral (seguridad-infantil.html) */
+.legal-layout:not(:has(aside)) { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
