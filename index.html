@@ -17,12 +17,18 @@
   <link rel="icon" type="image/png" href="assets/ruma_icon_192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="js/home.js" as="script" />
+  <link rel="preload" href="assets/screens/screen-home.webp" as="image" />
+  <link rel="preload" href="assets/ajolote.webp" as="image" />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/home.css" />
   <script src="js/motion.js"></script>
   <link rel="canonical" href="https://ruma.kovex.studio/" />
-  <script>(function(d){d.classList.add("has-js");try{d.dataset.theme=localStorage.getItem("ruma_web_theme_v2")||"dark";d.dataset.palette=localStorage.getItem("ruma_web_palette_v1")||"indigo"}catch(e){}})(document.documentElement)</script>
+  <script>(function(d){d.classList.add("has-js");try{d.dataset.theme=localStorage.getItem("ruma_web_theme_v2")||"dark";d.dataset.palette=localStorage.getItem("ruma_web_palette_v1")||"indigo"}catch(e){};setTimeout(function(){d.classList.add("staged")},5000)})(document.documentElement)</script>
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="home">
   
@@ -30,7 +36,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="./" class="brand" aria-label="ruma — Inicio">
-        <img src="assets/ruma_icon_192.png" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
+        <img src="assets/ruma_icon_128.webp" alt="Logo de ruma" class="brand-mark" width="34" height="34" />
         <span>ruma</span>
       </a>
 
@@ -114,10 +120,10 @@
             <i></i><i></i><i></i><i></i><i></i>
             <div class="device-face"><div class="device-screen">
               <img class="is-on is-first" src="assets/screens/screen-home.webp" alt="" width="780" height="1688" />
-              <img src="assets/screens/screen-activities.webp" alt="" width="780" height="1688" />
-              <img src="assets/screens/screen-memories.webp" alt="" width="780" height="1688" />
-              <img src="assets/screens/screen-movies.webp" alt="" width="780" height="1688" />
-              <img src="assets/screens/screen-chat.webp" alt="" width="780" height="1688" />
+              <img data-src="assets/screens/screen-activities.webp" alt="" width="780" height="1688" />
+              <img data-src="assets/screens/screen-memories.webp" alt="" width="780" height="1688" />
+              <img data-src="assets/screens/screen-movies.webp" alt="" width="780" height="1688" />
+              <img data-src="assets/screens/screen-chat.webp" alt="" width="780" height="1688" />
             </div></div>
             <div class="axo"><img src="assets/ajolote.webp" alt="" width="1000" height="637" /></div>
           </div>
@@ -367,7 +373,7 @@
                 </div>
                 <div class="mini-profile-body">
                   <div class="mini-profile-av-wrap">
-                    <img src="assets/ruma_icon_192.png" alt="Avatar de Sofi" class="mini-profile-av" width="42" height="42" />
+                    <img src="assets/ruma_icon_128.webp" alt="Avatar de Sofi" class="mini-profile-av" width="42" height="42" />
                   </div>
                   <div class="mini-profile-name">Sofi Herrera</div>
                   <div class="mini-profile-handle">@sofi · 🎂 14 dic</div>
@@ -992,7 +998,7 @@
       <div class="footer-grid">
         <div>
           <a href="./" class="brand">
-            <img src="assets/ruma_icon_192.png" alt="ruma" class="brand-mark" width="32" height="32" />
+            <img src="assets/ruma_icon_128.webp" alt="ruma" class="brand-mark" width="32" height="32" />
             <span>ruma</span>
           </a>
           <p class="footer-desc">
@@ -1038,7 +1044,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
-  <script src="js/party-demo.js" defer></script>
   <script src="js/home.js" defer></script>
+  <script src="js/party-demo.js" defer></script>
 </body>
 </html>

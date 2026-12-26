@@ -4215,3 +4215,12 @@ code {
   .data-table td { padding: 0.35rem 0; border: 0; }
   .data-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.7; }
 }
+
+/* Paso suave entre paginas */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: encabezado; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+}
+/* Con letra grande en el celular, el boton crece en vez de cortar su texto */
+@media (max-width: 480px) { .btn { white-space: normal; text-align: center; line-height: 1.15; max-width: 100%; } }

@@ -227,7 +227,7 @@ void main(){
       // El ajolote mira al cursor y se esconde detras del telefono al bajar
       const hide = ramp(t, 0.08, 0.5);
       axo.style.transform = `translate3d(${(px * 10).toFixed(1)}px,${(hide * 82 + Math.sin(time * 1.3) * 0.8).toFixed(2)}%,${hide > 0.02 ? -40 : 26}px) rotate(${(px * 4 + Math.sin(time * 0.9) * 1.2).toFixed(2)}deg)`;
-      axo.style.visibility = hide > 0.97 ? 'hidden' : 'visible';
+      axo.style.visibility = hide > 0.97 ? 'hidden' : '';
       const want = t < 1 ? 0 : clamp(Math.round(b), 0, lastB) + 1;
       if (want !== shotNow) {
         shots.forEach((im, n) => { im.classList.toggle('is-under', n === shotNow); im.classList.toggle('is-on', n === want); });
@@ -247,6 +247,13 @@ void main(){
     star.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) rotate(${ang.toFixed(3)}rad) scale(${(1 + pull * 1.5).toFixed(3)},${(1 - pull * 0.45).toFixed(3)}) rotate(${(-ang).toFixed(3)}rad)`;
   };
   requestAnimationFrame(frame);
+  // La entrada arranca una sola vez, con el telefono ya en su sitio y sus imagenes listas
+  const first = [shots[0], $('.axo img')].map((im) => im.decode().catch(() => {}));
+  Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 1800))]).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('staged')));
+    const rest = () => shots.forEach((im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; im.decode?.().catch(() => {}); } });
+    setTimeout(rest, 600);
+  });
   document.addEventListener('visibilitychange', () => {
     const was = on; on = !document.hidden;
     if (on && !was) { last = performance.now(); requestAnimationFrame(frame); }
