@@ -1,7 +1,7 @@
 /**
- * ruma — Sitio Web Oficial (v1.3.3)
+ * ruma — Sitio Web Oficial (v1.3.7)
  * Interactividad global: tema claro/oscuro, barra de lectura, escenario 3D Hero,
- * demos interactivas de novedades v1.3.3 (cartelera CO, afinidad, 7 paletas, chat local-first,
+ * demos interactivas de novedades v1.3.7 (cartelera CO, afinidad, 7 paletas, chat local-first,
  * salidas próximas y perfiles), experiencias de parejas, recorrido guiado, galería, lightbox
  * y eliminación de cuenta.
  */
@@ -426,8 +426,87 @@
     });
   }
 
-  /* ── Laboratorios Interactivos de Novedades v1.3.3 ───────────────────── */
+  /* ── Novedades v1.3.4 a v1.3.7: preguntas, solicitudes y sin conexión ─── */
+  function initLatestLabs() {
+    // Cartas reales de `ruma-app/src/core/party-decks.js`
+    const DECKS = [
+      ['Fiesta & Risas', 'Osos, confesiones y retos para que nadie salga ileso.', [['Verdad', '¿Qué mentira ridícula dijiste una vez y te tocó sostener durante meses?'], ['Reto', 'Narra lo que está haciendo la persona de tu izquierda como si fuera la final del mundial.'], ['Castigo', 'Habla como narrador de telenovela durante toda la próxima ronda.']]],
+      ['Preguntas incómodas', 'Exes, celos, tusas y todo eso que nadie pregunta de frente.', [['Verdad', '¿Qué perdonaste en una relación y hoy sabes que no debías perdonar?'], ['Verdad', '¿Cuál es la señal de alerta más grande que tienes tú, no tus ex?']]],
+      ['Chisme en la mesa', 'Aquí se señala, se opina y se dice en la cara.', [['Verdad', '¿Quién de esta mesa cambia más cuando tiene pareja?'], ['Reto', 'Imita cómo cuenta un chisme alguien de la mesa hasta que adivinen quién es.']]],
+      ['Charla de 3 a. m.', 'Para cuando la fiesta baja y la conversación se pone buena.', [['Verdad', '¿Qué amistad perdiste y todavía te preguntas qué pasó?'], ['Reto', 'Dile a cada persona de la mesa, en una frase, qué tiene que tú admiras.']]],
+      ['Calentando motores', 'Para arrancar cuando no todos se conocen.', [['Verdad', '¿Qué cosa aprendiste vergonzosamente tarde y todo el mundo ya sabía?'], ['Reto', 'Cuenta la trama de una película conocida como si fuera un chisme de tu barrio.']]],
+      ['¿Para dónde vamos?', 'Solo en pareja. Plata, convivencia, familia y planes.', [['Verdad', '¿Qué sueño tuyo crees que yo no me estoy tomando en serio?'], ['Reto', 'Describe nuestra casa ideal en 30 segundos. Yo digo qué le quito.']]]
+    ];
+    const $id = (id) => document.getElementById(id);
+    const list = $id('demo-deck-list');
+    if (list) {
+      let deck = 0;
+      let card = 0;
+      const paint = () => {
+        const [, desc, cards] = DECKS[deck];
+        const [kind, text] = cards[card % cards.length];
+        $id('demo-deck-kind').textContent = kind;
+        $id('demo-deck-text').textContent = text;
+        $id('demo-deck-desc').textContent = desc;
+        Array.from(list.children).forEach((b, i) => {
+          b.classList.toggle('active', i === deck);
+          b.setAttribute('aria-pressed', String(i === deck));
+        });
+      };
+      DECKS.forEach(([name], i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cinema-city-btn';
+        b.textContent = name;
+        b.addEventListener('click', () => { deck = i; card = 0; paint(); });
+        list.append(b);
+      });
+      $id('demo-deck-next').addEventListener('click', () => { card += 1; paint(); });
+      paint();
+    }
+
+    const joinToggle = $id('demo-join-toggle');
+    if (joinToggle) {
+      const state = $id('demo-join-state');
+      const acts = $id('demo-join-acts');
+      const reset = $id('demo-join-reset');
+      const start = () => {
+        const ask = joinToggle.checked;
+        $id('demo-join-note').textContent = ask
+          ? 'Con el código solo se envía una solicitud. Un administrador decide.'
+          : 'Ahora entra cualquiera que tenga el código o el enlace.';
+        state.textContent = ask ? 'Quiere entrar a Los de Siempre' : 'Entró directo con el código';
+        acts.hidden = !ask;
+        reset.hidden = true;
+      };
+      joinToggle.addEventListener('change', start);
+      reset.addEventListener('click', start);
+      acts.querySelectorAll('[data-join]').forEach((b) => b.addEventListener('click', () => {
+        state.textContent = b.dataset.join === '1' ? 'Ya está en el grupo 🎉' : 'Solicitud rechazada';
+        acts.hidden = true;
+        reset.hidden = false;
+      }));
+    }
+
+    const netBtn = $id('demo-net-btn');
+    if (netBtn) {
+      const banner = $id('demo-net-banner');
+      const state = $id('demo-net-state');
+      let off = false;
+      netBtn.addEventListener('click', () => {
+        off = !off;
+        banner.classList.toggle('is-off', off);
+        banner.textContent = off ? 'Modo sin conexión. Tus cambios quedan guardados' : 'Conexión recuperada';
+        state.textContent = off ? 'Pendiente, guardado en tu teléfono' : 'Enviado al volver la señal';
+        netBtn.textContent = off ? 'Recuperar la señal' : 'Quitar la señal';
+      });
+    }
+  }
+
+  /* ── Laboratorios Interactivos de Novedades v1.3.7 ───────────────────── */
   function initWhatsNewLabs() {
+    initLatestLabs();
+
     // 1. Cartelera de Cine en Colombia (5 cadenas reales por ciudad)
     const CINEMA_CITIES_DATA = {
       bogota: {

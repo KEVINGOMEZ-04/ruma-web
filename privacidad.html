@@ -107,13 +107,18 @@
             <tbody>
               <tr>
                 <td data-label="Categoría"><strong>Cuenta y perfil</strong></td>
-                <td data-label="Datos concretos">Nombre visible, <code>@usuario</code>, correo electrónico, fecha de nacimiento (para verificar edad mínima de 13 años y cumpleaños en tus grupos), foto de perfil, biografía, preferencias de tema y marco.</td>
+                <td data-label="Datos concretos">Nombre visible, <code>@usuario</code>, correo electrónico, fecha de nacimiento (para verificar edad mínima de 13 años y cumpleaños en tus grupos), foto de perfil, biografía, preferencias de tema y marco. Los demás integrantes no ven tu correo, y tampoco tu año de nacimiento si eliges ocultarlo.</td>
                 <td data-label="Finalidad">Identificarte ante los integrantes de tus espacios, celebrar cumpleaños automáticamente y sincronizar tu cuenta entre dispositivos.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Credenciales y sesión</strong></td>
                 <td data-label="Datos concretos">Autenticación gestionada mediante Firebase Authentication (correo/contraseña o Google Sign-In), tokens JWT verificados en servidor y tokens técnicos cifrados en Android Keystore.</td>
                 <td data-label="Finalidad">Acceso seguro y verificación de identidad sin almacenar contraseñas en texto plano.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Solicitudes y bloqueos</strong></td>
+                <td data-label="Datos concretos">Si un grupo exige aprobación, tu solicitud para entrar con tu nombre, <code>@usuario</code> y foto. También la lista de personas expulsadas de cada grupo. Solo las ven sus administradores.</td>
+                <td data-label="Finalidad">Que cada grupo decida quién entra y evitar el regreso de personas expulsadas.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Contenido de grupos y pareja</strong></td>

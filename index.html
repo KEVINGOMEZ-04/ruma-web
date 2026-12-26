@@ -61,7 +61,7 @@
 
     <div class="mobile-drawer" id="mobile-drawer">
       <nav class="mobile-drawer-links" aria-label="Menú móvil">
-        <a href="#novedades">Novedades v1.3.3</a>
+        <a href="#novedades">Novedades v1.3.7</a>
         <a href="#modo-fiesta">Simulador Modo Fiesta</a>
         <a href="#parejas">Apartado de Parejas</a>
         <a href="#recorrido">Cómo funciona</a>
@@ -81,7 +81,7 @@
     <div class="journey" id="recorrido">
       <div class="stage">
         <div class="beat beat-hero">
-          <p class="name"><span class="star-slot"></span>Versión 1.3.3</p>
+          <p class="name"><span class="star-slot"></span>Versión 1.3.7</p>
           <h1>Un espacio privado para las personas que importan.</h1>
           <p class="say">Tu grupo de amigos y tu pareja, cada uno en su propio refugio. Planes, recuerdos, cine y chat, solo con quienes tú invites.</p>
           <div class="hero-actions">
@@ -131,17 +131,20 @@
       </div>
     </div>
 
-    <!-- 2. NOVEDADES RECIENTES DE RUMA (v1.2.3 – v1.3.3) INTERACTIVAS -->
+    <!-- 2. NOVEDADES RECIENTES DE RUMA (v1.2.3 – v1.3.7) INTERACTIVAS -->
     <section class="section section-alt" id="novedades">
       <div class="container">
         <div class="section-head">
-          <h2>Lo nuevo en la 1.3.3.</h2>
-          <p>Todo lo que llegó desde la 1.2.3. Elige una novedad y pruébala aquí mismo.</p>
+          <h2>Lo nuevo en la 1.3.7.</h2>
+          <p>Primero lo más reciente. Elige una novedad y pruébala aquí mismo.</p>
         </div>
 
         <div class="notes">
           <div class="notes-list" role="tablist" aria-label="Novedades de la versión">
-            <button type="button" class="note-tab" role="tab" aria-selected="true"><b>Cartelera de cine</b><small>v1.3.1 a v1.3.3</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="true"><b>Quién entra al grupo</b><small>v1.3.6</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Preguntas nuevas</b><small>v1.3.5</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Sin conexión</b><small>v1.3.4</small></button>
+            <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Cartelera de cine</b><small>v1.3.1 a v1.3.4</small></button>
             <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Compatibilidad de gustos</b><small>v1.2.9 a v1.3.1</small></button>
             <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Siete paletas de color</b><small>v1.2.3 y v1.2.8</small></button>
             <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Chat y copia en Drive</b><small>v1.2.4 a v1.3.2</small></button>
@@ -149,12 +152,65 @@
             <button type="button" class="note-tab" role="tab" aria-selected="false"><b>Perfiles y marcos</b><small>Personalización</small></button>
           </div>
         <div class="whatsnew-grid">
+          <!-- Novedad: aprobar a los nuevos miembros (v1.3.6) -->
+          <article class="feature-lab-card" data-reveal>
+            <div class="lab-head">
+              <span class="lab-version">v1.3.6</span>
+              <h3>Quién entra al grupo</h3>
+              <p>Un administrador puede aprobar a cada persona que llegue con el código o el enlace. Si expulsas a alguien, queda bloqueado y el código cambia. Y abrir una invitación ya no te une solo: primero ves de qué grupo es.</p>
+            </div>
+            <div class="lab-sandbox" aria-label="Demo interactiva de solicitudes para entrar a un grupo">
+              <label class="join-switch"><input type="checkbox" id="demo-join-toggle" checked /><span><b>Aprobar a quien quiera entrar</b><small id="demo-join-note">Con el código solo se envía una solicitud. Un administrador decide.</small></span></label>
+              <div class="outing-row join-row" id="demo-join-row">
+                <span class="outing-emoji" aria-hidden="true">🙋</span>
+                <div class="outing-info"><b>Laura</b><small id="demo-join-state">Quiere entrar a Los de Siempre</small></div>
+                <span class="join-acts" id="demo-join-acts"><button type="button" class="cinema-city-btn" data-join="0">Rechazar</button><button type="button" class="cinema-city-btn active" data-join="1">Aceptar</button></span>
+              </div>
+              <button type="button" class="outing-remind-btn" id="demo-join-reset" hidden>Repetir la prueba</button>
+            </div>
+          </article>
+
+          <!-- Novedad: mazos y preguntas renovadas (v1.3.5) -->
+          <article class="feature-lab-card" data-reveal>
+            <div class="lab-head">
+              <span class="lab-version">v1.3.5</span>
+              <h3>Preguntas nuevas</h3>
+              <p>El Modo Fiesta pasa de 101 a 567 cartas, en cinco secciones para amigos y cuatro para parejas. La Pregunta Diaria llega a 90, y los juegos del chat también estrenan preguntas.</p>
+            </div>
+            <div class="lab-sandbox" aria-label="Demo interactiva de las secciones de preguntas">
+              <div class="cinema-city-bar" id="demo-deck-list" role="group" aria-label="Elegir sección de preguntas"></div>
+              <div class="cinema-premiere-card deck-card" aria-live="polite">
+                <small id="demo-deck-kind">Verdad</small>
+                <b id="demo-deck-text">¿Qué mentira ridícula dijiste una vez y te tocó sostener durante meses?</b>
+                <small id="demo-deck-desc">Osos, confesiones y retos para que nadie salga ileso.</small>
+              </div>
+              <button type="button" class="outing-remind-btn" id="demo-deck-next">Otra carta</button>
+            </div>
+          </article>
+
+          <!-- Novedad: modo sin conexión (v1.3.4) -->
+          <article class="feature-lab-card" data-reveal>
+            <div class="lab-head">
+              <span class="lab-version">v1.3.4</span>
+              <h3>Sin conexión</h3>
+              <p>Si te quedas sin internet, tus cambios se guardan en el teléfono y se envían solos al volver la señal, aunque cierres la app. Las subidas a Drive siguen donde iban y conservas tu plan.</p>
+            </div>
+            <div class="lab-sandbox" aria-label="Demo interactiva del modo sin conexión">
+              <div class="net-banner" id="demo-net-banner" role="status">En línea</div>
+              <div class="outing-row">
+                <span class="outing-emoji" aria-hidden="true">💬</span>
+                <div class="outing-info"><b>Llego en 10, guárdenme puesto</b><small id="demo-net-state">Enviado</small></div>
+              </div>
+              <button type="button" class="outing-remind-btn" id="demo-net-btn">Quitar la señal</button>
+            </div>
+          </article>
+
           <!-- Lab 1: Cartelera de Cine en Colombia (ruma Extra) -->
           <article class="feature-lab-card" data-reveal>
             <div class="lab-head">
-              <span class="lab-version">v1.3.1 a v1.3.3 · ruma Extra</span>
+              <span class="lab-version">v1.3.1 a v1.3.4 · ruma Extra</span>
               <h3>Cartelera de cine</h3>
-              <p>Estrenos reales en más de 21 ciudades de Colombia y cinco cadenas de cine. Elige función y arma el plan con formato, sillas y lista de pendientes. Incluida en ruma Extra.</p>
+              <p>Estrenos reales en más de 21 ciudades de Colombia y cinco cadenas. Ahora va por secciones, «En cines» dura hasta mes y medio después del estreno y el plan guarda la película en tu lista. Incluida en ruma Extra.</p>
             </div>
 
             <div class="lab-sandbox" aria-label="Demo interactiva de Cartelera de Cine en Colombia">
@@ -516,7 +572,7 @@
 
           <div class="party-bottom-bar">
             <div>
-              <strong>También incluye Modo 1 Solo Teléfono</strong>, guía rápida al entrar y <strong>cartas personalizadas del grupo validadas en servidor</strong>. Mazos 100 % aptos para todo público y estrictamente aislados entre amigos y pareja.
+              <strong>También incluye Modo 1 Solo Teléfono</strong>, guía rápida al entrar y <strong>cartas personalizadas del grupo validadas en servidor</strong>. 567 cartas en nueve secciones, sin alcohol ni contenido explícito y separadas entre amigos y pareja.
             </div>
             <div class="party-bottom-badges">
               <span>✨ ruma Plus (Grupos)</span>
@@ -565,7 +621,7 @@
                 <span class="couple-badge" id="demo-couple-streak">Racha 🔥 14 días</span>
               </div>
               <h3>Pregunta Diaria con Velo</h3>
-              <p>48 preguntas curadas que llegan a los dos al mismo tiempo. Las respuestas quedan bajo velo hasta que ambos respondan y sumen racha.</p>
+              <p>90 preguntas que llegan a los dos al mismo tiempo. Las respuestas quedan bajo velo hasta que ambos respondan y sumen racha.</p>
             </div>
             <div class="couple-demo-box">
               <div style="font-size:0.76rem;font-weight:700;color:var(--ink);">«¿Qué canción te recuerda al instante a nosotros?»</div>
@@ -588,7 +644,7 @@
             <div>
               <div class="couple-card-top">
                 <span class="couple-ico" aria-hidden="true">🎲</span>
-                <span class="couple-badge">36+ citas</span>
+                <span class="couple-badge">35 citas</span>
               </div>
               <h3>Generador de Ideas de Cita</h3>
               <p>Filtra por estilo (en casa, romántica, económica, aventura o comida), gira la tarjeta y agenda la cita en Planes o propónla en el chat.</p>
@@ -741,7 +797,7 @@
       </div>
     </section>
 
-    <!-- 8. 4 PLANES OFICIALES (ACTUALIZADOS A v1.3.3) -->
+    <!-- 8. 4 PLANES OFICIALES (ACTUALIZADOS A v1.3.7) -->
     <section class="section section-alt" id="planes">
       <div class="container">
         <div class="section-head">
@@ -879,7 +935,7 @@
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
             </summary>
             <div class="faq-body">
-              Cada persona abre la mesa en su teléfono y los colocan en círculo (2 frente a frente o de 3 a 8 en círculo). Al entrar verás una <strong>guía rápida de 4 pasos</strong> y un lobby rediseñado. Pueden lanzar una <strong>ola arcoíris de calibración</strong> con motor <strong>WebGL de ondas de luz volumétricas</strong> (y respaldo adaptativo) y <strong>cualquier jugador sentado puede girar</strong> la ruleta sincronizada al milisegundo: el cometa viaja de pantalla en pantalla hasta explotar en supernova y voltear cartas 3D de <em>Verdad, Reto, Castigo, Reto Fijo</em> o <strong>cartas personalizadas del grupo validadas en servidor</strong> (100 % aptas para todo público). Está incluido en <strong>ruma Plus</strong> para grupos de amigos y en <strong>ruma Extra</strong> para grupos y espacio de pareja; también ofrece modo de 1 solo teléfono y háptica nativa en Android.
+              Cada persona abre la mesa en su teléfono y los colocan en círculo (2 frente a frente o de 3 a 8 en círculo). Al entrar verás una <strong>guía rápida de 4 pasos</strong> y un lobby rediseñado. Pueden lanzar una <strong>ola arcoíris de calibración</strong> con motor <strong>WebGL de ondas de luz volumétricas</strong> (y respaldo adaptativo) y <strong>cualquier jugador sentado puede girar</strong> la ruleta sincronizada al milisegundo: el cometa viaja de pantalla en pantalla hasta explotar en supernova y voltear cartas 3D de <em>Verdad, Reto, Castigo, Reto Fijo</em> o <strong>cartas personalizadas del grupo validadas en servidor</strong> (sin alcohol ni contenido explícito). Está incluido en <strong>ruma Plus</strong> para grupos de amigos y en <strong>ruma Extra</strong> para grupos y espacio de pareja; también ofrece modo de 1 solo teléfono y háptica nativa en Android.
             </div>
           </details>
 
@@ -920,6 +976,26 @@
             </summary>
             <div class="faq-body">
               Las salidas agendadas en <em>Planes y Metas</em> se muestran automáticamente en el Calendario de Recuerdos, en el Inicio de tu espacio y en tu pantalla principal con cuenta regresiva local exacta. Cualquier miembro puede pulsar <strong>Recordar al grupo / pareja</strong> para enviar una notificación push y mensaje al chat, protegido con un límite de <strong>máximo 3 recordatorios por salida</strong> y <strong>30 minutos de enfriamiento</strong> entre envíos.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              ¿Quién puede entrar a mi grupo?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </summary>
+            <div class="faq-body">
+              Quien tenga el código o el enlace que ustedes comparten. Si lo prefieres, un administrador puede activar <strong>Aprobar a quien quiera entrar</strong>: así el código solo envía una solicitud y el administrador decide. Al expulsar a alguien, esa persona queda bloqueada y el código cambia. Un administrador puede desbloquearla después.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              ¿Qué pasa si me quedo sin internet?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </summary>
+            <div class="faq-body">
+              Verás el aviso <strong>Modo sin conexión</strong> y podrás seguir usando tus espacios. Los cambios y mensajes quedan guardados en tu teléfono y se envían al volver la señal, aunque hayas cerrado la app. Las subidas a Google Drive se pausan y continúan donde iban. Para iniciar sesión sí necesitas internet.
             </div>
           </details>
 
@@ -1009,7 +1085,7 @@
         <div class="footer-col">
           <h4>Producto</h4>
           <ul>
-            <li><a href="#novedades">Novedades v1.3.3</a></li>
+            <li><a href="#novedades">Novedades v1.3.7</a></li>
             <li><a href="#modo-fiesta">Modo Fiesta en vivo</a></li>
             <li><a href="#parejas">Espacio de Parejas</a></li>
             <li><a href="#pantallazos">Pantallas reales</a></li>

@@ -219,3 +219,18 @@
   :is(html.calm, html:not(.has-js)) .beat-step .say { margin-bottom: 1.4rem; }
   :is(html.calm, html:not(.has-js)) .beat-step .hero-actions { margin: 0 0 1.4rem; }
 }
+
+/* Novedades 1.3.4 a 1.3.7 */
+.deck-card { min-height: 9.2rem; justify-content: center; }
+.deck-card b { font-size: 1.02rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.deck-card #demo-deck-kind { color: var(--accent); font-weight: 700; }
+.join-switch { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; }
+.join-switch input { width: 20px; height: 20px; margin: 0.1rem 0 0; accent-color: var(--primary-solid); flex: none; }
+.join-switch b, .join-switch small { display: block; } .join-switch b { font-size: 0.9rem; color: var(--ink); }
+.join-switch small { font-size: 0.78rem; color: var(--ink-2); line-height: 1.4; margin-top: 0.15rem; }
+.join-row { flex-wrap: wrap; } .join-acts { display: flex; gap: 0.4rem; margin-left: auto; } .join-acts[hidden], #demo-join-reset[hidden] { display: none; }
+.join-acts .cinema-city-btn { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+.net-banner { padding: 0.6rem 0.9rem; border-radius: 12px; font-size: 0.82rem; font-weight: 700; text-align: center; background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--ink); }
+.net-banner.is-off { background: #f5b942; color: #241a00; }
+@media (min-width: 961px) { .note-tab { padding: 0.72rem 0; } .note-tab b { font-size: 1.15rem; } }
+@media (max-width: 480px) { .note-tab:last-child:nth-child(odd) { grid-column: 1 / -1; } }

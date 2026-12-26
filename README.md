@@ -6,8 +6,8 @@ Sitio web oficial, presentación de producto y documentos legales de **ruma**, d
 
 | Archivo | Propósito |
 | :--- | :--- |
-| `index.html` | Landing oficial v1.3.3 (Cartelera de Cine CO, Compatibilidad de Gustos, 7 paletas, Chat local-first, Apartado de Parejas, Modo Fiesta v3 WebGL, 4 planes Basic/Parejas/Plus/Extra y FAQ) |
-| `terminos.html` (y alias `terms.html`) | Términos y Condiciones de Uso (v1.3.3, incluye los 4 planes, Cartelera CO, relay R2 y Google Play Billing) |
+| `index.html` | Landing oficial v1.3.7 (Preguntas nuevas, Aprobación de miembros, Modo sin conexión, Cartelera de Cine CO, Compatibilidad de Gustos, 7 paletas, Chat local-first, Apartado de Parejas, Modo Fiesta v3 WebGL, 4 planes Basic/Parejas/Plus/Extra y FAQ) |
+| `terminos.html` (y alias `terms.html`) | Términos y Condiciones de Uso (v1.3.7, incluye los 4 planes, Cartelera CO, relay R2 y Google Play Billing) |
 | `privacidad.html` (y alias `privacy.html`) | Política de Privacidad (incluye Uso Limitado de Google API Services, `tasteProfile`, relay R2 14 días y respaldo opcional `ruma-chat-backup-v1.json`) |
 | `seguridad-infantil.html` | Estándares de Seguridad Infantil (CSAE) requeridos por Google Play Store |
 | `eliminar-cuenta.html` | Eliminación de Cuenta y Datos (URL requerida por Google Play Store) |

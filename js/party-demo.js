@@ -44,53 +44,53 @@
     ]
   };
 
-  // Cartas reales de `ruma-app/src/core/party-decks.js` (100 % IARC-safe)
+  // Cartas reales de `ruma-app/src/core/party-decks.js` (v1.3.7)
   const DECKS = {
     friends: {
       name: 'Fiesta & Risas (Amigos)',
       badge: 'Mazo de Amigos · Aislado',
       cards: {
         verdad: [
-          '¿Quién en esta mesa sobreviviría primero —y quién último— en un apocalipsis zombi?',
-          '¿Qué película o serie que todos aman te dio flojera admitir que nunca terminaste?',
-          '¿Cuál fue la primera impresión que tuviste de la persona a tu derecha?',
-          'Si tuvieras que intercambiar vida por 48 horas con alguien del grupo, ¿con quién sería?'
+          '¿Cuál es el oso más grande que has hecho en una fiesta y quién de aquí fue testigo?',
+          '¿Qué mentira ridícula dijiste una vez y te tocó sostener durante meses?',
+          '¿Qué canción te da vergüenza admitir que te sabes de memoria, con coreografía y todo?',
+          '¿Cuál ha sido tu peor corte de pelo o pinta, y quién te dejó salir así de la casa?'
         ],
         reto: [
-          'Recrea un meme famoso usando solo tu expresión facial mientras la mesa vota del 1 al 10.',
-          'Actúa una escena de telenovela intensa de 15 segundos con la persona a tu izquierda.',
-          'Improvisa un rap de 4 versos mencionando al menos a dos integrantes del grupo.',
-          'Nombra 5 películas en 8 segundos sin repetir género ni dudar.'
+          'Baila 20 segundos sin música y con cara de que vas ganando el concurso.',
+          'Narra lo que está haciendo la persona de tu izquierda como si fuera la final del mundial.',
+          'Haz un comercial de 20 segundos vendiendo a la persona de tu derecha como electrodoméstico.',
+          'Inventa un paso de baile, ponle nombre y enséñaselo a toda la mesa.'
         ],
         castigo: [
-          'Habla en tercera persona durante toda la próxima ronda («Kevin opina que…»).',
-          'Sirve agua o snacks como «anfitrión VIP» de la mesa en la siguiente ronda.',
-          'Escribe en el chat del grupo una reseña de 5 estrellas de esta reunión como si fuera un restaurante.',
-          'Haz 10 segundos de baile en cámara lenta mientras la mesa aplaude al ritmo.'
+          'Habla como narrador de telenovela durante toda la próxima ronda.',
+          'El grupo te pone un nombre artístico y solo te pueden llamar así durante lo que queda de la noche.',
+          'Durante la próxima ronda, todo lo que digas tiene que terminar en «y no me arrepiento de nada».',
+          'Pide perdón a un objeto de la mesa por cómo lo has tratado. Con sinceridad.'
         ]
       }
     },
     couple: {
-      name: 'Pareja Conexión (Exclusivo)',
+      name: 'Nuestra historia (Pareja)',
       badge: 'Mazo de Pareja · Estricto',
       cards: {
         verdad: [
-          '¿En qué momento exacto supiste que nuestra conexión era realmente especial?',
-          '¿Qué pequeño gesto mío te cambia el ánimo al instante aunque hayas tenido un mal día?',
-          '¿Qué canción sientes que es oficialmente «nuestra banda sonora»?',
-          'Si pudiéramos repetir un día completo de nuestra historia, ¿cuál elegirías?'
+          '¿Qué pensaste de mí la primera vez que me viste y nunca me has contado completo?',
+          '¿Qué día nuestro repetirías igualito, y cuál le borrarías solo una parte?',
+          '¿Cuándo sentiste por primera vez que esto iba en serio?',
+          '¿Qué cosa mía al principio te parecía rara y ahora te haría falta?'
         ],
         reto: [
-          'Mírame a los ojos durante 20 segundos en silencio y dime lo primero que sentiste.',
-          'Nombra 3 cosas que admiras de mí en menos de 15 segundos.',
-          'Recrea cómo fue nuestra primera cita o nuestro primer saludo especial.',
-          'Describe nuestro futuro ideal en 3 palabras y explica por qué elegiste cada una.'
+          'Cuenta nuestra historia en 30 segundos como si fuera el resumen de una telenovela.',
+          'Imita cómo me río, cómo me enojo y cómo pido un favor.',
+          'Pon la canción que más te recuerda a mí y cuéntame en qué momento se volvió esa.',
+          'Mírame 20 segundos sin hablar y después dime qué fue lo primero que pensaste.'
         ],
         castigo: [
-          'Prepara o invita el próximo café o antojo sorpresa de esta semana.',
-          'El otro elige la próxima película o serie que veremos juntos sin derecho a veto.',
-          'Da un masaje relajante de hombros o manos durante 1 minuto completo.',
-          'Baila una canción lenta improvisada conmigo durante 30 segundos aquí mismo.'
+          'Escribe en nuestro chat tres líneas sobre un día nuestro que no quieras olvidar.',
+          'Hazme un masaje de manos o de hombros mientras me cuentas tu recuerdo favorito.',
+          'Vuelve a pedirme que salga contigo, como si fuera la primera vez. Yo decido si acepto.',
+          'Escoge una foto nuestra y ponla de fondo de pantalla durante una semana.'
         ]
       }
     },
