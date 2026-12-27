@@ -1,0 +1,16 @@
+/* Página de invitación a un grupo (unirse.html) */
+.join-main { width: min(100% - 2.5rem, 30rem); margin: 0 auto; padding: 1.5rem 0 3.5rem; text-align: center; }
+.join-axo { display: block; width: min(68%, 250px); height: auto; margin: 0 auto 1rem; }
+.join-main h1 { font-size: clamp(1.75rem, 7vw, 2.35rem); line-height: 1.12; text-wrap: balance; }
+.join-lead { margin-top: .8rem; color: var(--text-secondary); line-height: 1.55; text-wrap: pretty; }
+.join-invite { margin-top: 1.6rem; }
+.join-main .btn-lg { width: 100%; justify-content: center; }
+.join-code { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem 1rem; margin-top: 1.1rem; padding: .9rem 1rem; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.join-code span { font-size: .84rem; color: var(--text-secondary); }
+.join-code b { grid-row: 2; font-size: 1.6rem; line-height: 1.2; letter-spacing: .12em; color: var(--text-primary); user-select: all; }
+.join-code .btn { grid-column: 2; grid-row: 1 / 3; }
+.join-note { margin-top: .9rem; font-size: .88rem; line-height: 1.5; color: var(--text-secondary); text-wrap: pretty; }
+.join-get { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+.join-get h2 { font-size: 1.2rem; }
+.join-get > p:first-of-type { margin: .5rem 0 1.1rem; color: var(--text-secondary); line-height: 1.55; }
+.join-main [hidden] { display: none; }
