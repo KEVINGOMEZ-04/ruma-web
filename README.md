@@ -11,6 +11,7 @@ Sitio web oficial, presentación de producto y documentos legales de **ruma**, d
 | `privacidad.html` (y alias `privacy.html`) | Política de Privacidad (incluye Uso Limitado de Google API Services, `tasteProfile`, relay R2 14 días y respaldo opcional `ruma-chat-backup-v1.json`) |
 | `seguridad-infantil.html` | Estándares de Seguridad Infantil (CSAE) requeridos por Google Play Store |
 | `eliminar-cuenta.html` | Eliminación de Cuenta y Datos (URL requerida por Google Play Store) |
+| `unirse.html` | Página de invitación a un grupo (`/unirse?join=CODIGO`): abre la app o explica cómo instalarla. No cambies su dirección: los enlaces y los QR de la app apuntan aquí |
 | `.well-known/assetlinks.json` | Verificación de Android App Links (`app.ruma.social`) |
 | `sitemap.xml` y `robots.txt` | Indexación SEO para Google Search y revisores de OAuth / Play |
 
