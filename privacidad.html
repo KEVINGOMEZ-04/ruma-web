@@ -126,9 +126,9 @@
                 <td data-label="Finalidad">Sincronizar en tiempo real la información compartida con los integrantes autorizados de cada espacio y calcular tu afinidad personal sin exponer otros espacios.</td>
               </tr>
               <tr>
-                <td data-label="Categoría"><strong>Ruma, la IA del chat</strong></td>
-                <td data-label="Datos concretos">El mensaje en el que alguien escribe <code>@Ruma</code> o le responde, las calificaciones de películas y series de ese grupo, y si todos sus integrantes son mayores de edad. También tus calificaciones de lugares: estrellas, etiquetas, fecha de la visita y si permites usarlas para entrenar a Ruma. No usamos la ubicación de tu teléfono: Ruma busca en la ciudad que escriban.</td>
-                <td data-label="Finalidad">Recomendar qué ver y a dónde salir, y preguntar qué tal estuvo un lugar después de una salida.</td>
+                <td data-label="Categoría"><strong>Ruma IA (app de pruebas aparte)</strong></td>
+                <td data-label="Datos concretos">El mensaje que le escribes, mientras te responde. Tus «me gusta» y «no me gusta» de películas y series, los lugares a los que dices que irás y tus calificaciones: estrellas, etiquetas, fecha de la visita y si permites usarlas para entrenar a Ruma. De cada consulta guardamos medidas sin el texto (hora, tema, resultado y duración). Si opinas sobre una respuesta, guardamos tu mensaje, la respuesta y tu comentario. No usamos la ubicación de tu teléfono: Ruma busca en la ciudad que escribas.</td>
+                <td data-label="Finalidad">Recomendarte qué ver y a dónde salir, y medir y mejorar a Ruma IA.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Uso del servicio</strong></td>
@@ -155,14 +155,15 @@
           </ul>
           <p>Nunca utilizamos tus mensajes, cartas, recuerdos ni información de perfil para entrenamiento de modelos de inteligencia artificial ni para publicidad de terceros.</p>
 
-          <h3>Ruma, la IA del chat</h3>
+          <h3>Ruma IA</h3>
+          <p>Ruma IA es una app de pruebas separada de ruma. Entras con tu cuenta de ruma, pero no lee tus grupos ni tus chats y nada de lo que haces en ella aparece allí.</p>
           <ul>
-            <li><strong>Cuándo lee:</strong> solo procesa los mensajes que la mencionan con <code>@Ruma</code> o que responden a los suyos. No lee el resto del chat.</li>
-            <li><strong>Qué recibe el modelo de IA:</strong> el texto de ese mensaje, sin los nombres mencionados con @, para entender qué piden. No recibe tu cuenta, tus calificaciones ni tus gustos. Las recomendaciones las elige nuestro servidor.</li>
-            <li><strong>Quién ve tus calificaciones de lugares:</strong> si respondes a la pregunta de Ruma en el chat, tu grupo ve tu nombre y tus estrellas. Los demás grupos solo ven el promedio, la cantidad y la fecha de la última visita, nunca tu nombre.</li>
-            <li><strong>Entrenamiento:</strong> tus calificaciones de lugares ajustan las recomendaciones, pero hoy no entrenamos ningún modelo con ellas. Al calificar puedes marcar, si quieres, que se usen para eso en el futuro. Antes de hacerlo actualizaremos esta política, y solo usaremos las de quienes lo permitieron.</li>
+            <li><strong>Qué recibe el modelo de IA:</strong> el texto de tu mensaje, sin los nombres mencionados con @, para entender qué pides. No recibe tu cuenta, tus calificaciones ni tus gustos. Las recomendaciones las elige nuestro servidor, que también comprueba en tu cuenta si eres mayor de edad.</li>
+            <li><strong>Tu conversación:</strong> se guarda en tu teléfono. En nuestro servidor solo quedan guardados los mensajes sobre los que tú opinas.</li>
+            <li><strong>Quién ve tus calificaciones de lugares:</strong> las demás personas ven el promedio, la cantidad y la fecha de la última visita, nunca tu nombre.</li>
+            <li><strong>Entrenamiento:</strong> tus calificaciones ajustan las recomendaciones, pero hoy no entrenamos ningún modelo con ellas. Al calificar un lugar puedes marcar, si quieres, que se use para eso en el futuro. Antes de hacerlo actualizaremos esta política, y solo usaremos las de quienes lo permitieron. Los mensajes sobre los que opinas los revisamos para corregir a Ruma, no para entrenar un modelo.</li>
           </ul>
-          <p>Ruma puede equivocarse. Puedes reportar una respuesta manteniendo pulsado el mensaje.</p>
+          <p>Ruma IA puede equivocarse. Puedes reportar una respuesta con «No sirvió».</p>
         </section>
 
         <section id="google-apis">
@@ -198,8 +199,8 @@
           <ul>
             <li><strong>Google Firebase (Authentication, Realtime Database y Cloud Messaging):</strong> gestión segura de cuentas, sincronización en tiempo real de tus espacios y envío de notificaciones push (almacenando el token técnico del dispositivo mientras mantengas sesión iniciada).</li>
             <li><strong>Cloudflare Workers y Cloudflare R2:</strong> capa intermediaria segura para búsqueda de catálogo multimedia (con caché de 24 h), envío de notificaciones push, validación de códigos de invitación, cartas personalizadas y giros de Modo Fiesta, sincronización de suscripciones, eliminación definitiva de cuentas y relay temporal de multimedia del chat en R2 (borrado automático a los 14 días).</li>
-            <li><strong>Cloudflare Workers AI:</strong> ejecuta el modelo que entiende los mensajes dirigidos a Ruma. Cloudflare indica que <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">no usa ese contenido para entrenar modelos</a>.</li>
-            <li><strong>Geoapify (datos de OpenStreetMap):</strong> busca los lugares que recomienda Ruma. Solo recibe la ciudad, el barrio o la dirección que escriban y el tipo de lugar, desde nuestro servidor, sin datos de tu cuenta.</li>
+            <li><strong>Cloudflare Workers AI:</strong> ejecuta el modelo que entiende los mensajes escritos en Ruma IA. Cloudflare indica que <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">no usa ese contenido para entrenar modelos</a>.</li>
+            <li><strong>Geoapify (datos de OpenStreetMap):</strong> busca los lugares que recomienda Ruma IA. Solo recibe la ciudad, el barrio o la dirección que escribas y el tipo de lugar, desde nuestro servidor, sin datos de tu cuenta.</li>
             <li><strong>Google Maps:</strong> «Cómo llegar» y «Reseñas» abren Google Maps únicamente cuando los tocas.</li>
             <li><strong>Google Play Billing y RevenueCat (Android):</strong> procesamiento oficial de las suscripciones <strong>ruma Parejas</strong>, <strong>ruma Plus</strong> y <strong>ruma Extra</strong> y verificación del estado de compra. ruma nunca accede ni almacena datos de tu tarjeta bancaria.</li>
             <li><strong>Google Drive API (opcional, alcance <code>drive.file</code>):</strong> almacenamiento directo de álbumes de Recuerdos organizados por espacio y respaldo personal opcional de chats (<code>ruma-chat-backup-v1.json</code>) dentro de tu propia carpeta <code>Ruma 🌷</code>.</li>
@@ -211,7 +212,7 @@
         <section id="conservacion">
           <h2>7. Conservación y eliminación de datos</h2>
           <p>Conservamos los datos de tu cuenta y espacios mientras tu cuenta permanezca activa para prestar el Servicio. Puedes eliminar mensajes individuales, recuerdos, vales, cápsulas, elementos del bucket list, actividades o espacios creados por ti, así como <strong>reportar contenido o bloquear usuarios</strong> directamente desde la aplicación.</p>
-          <p>Tus calificaciones de lugares se conservan hasta que las quites, desde la misma pantalla donde calificas, o elimines tu cuenta. Cuando Ruma pregunta en qué ciudad están, guarda lo que pedías como máximo un día. Los sitios buscados se guardan hasta 90 días sin relacionarlos contigo.</p>
+          <p>En Ruma IA, tus gustos, calificaciones y opiniones se conservan hasta que los borres desde esa app (<em>Opciones → Borrar mis datos de Ruma IA</em>) o elimines tu cuenta. Las medidas de cada consulta y los sitios buscados se guardan hasta 90 días; los sitios, sin relacionarlos contigo. Cuando Ruma te pregunta en qué ciudad estás, guarda lo que pedías como máximo un día.</p>
           <p>Puedes eliminar tu cuenta completa y todos tus datos personales <strong>al instante desde dentro de la app</strong> (<em>Ajustes → Privacidad y Términos → Eliminar mi cuenta ahora</em>) o a través de nuestra página web pública de <a href="eliminar-cuenta.html">Eliminación de Cuenta y Datos</a>.</p>
           <p>Ten en cuenta que los archivos respaldados en tu propio Google Drive (<code>Ruma 🌷</code> y sus subcarpetas) permanecen bajo tu control directo dentro de tu cuenta de Google, donde puedes borrarlos cuando desees.</p>
         </section>
