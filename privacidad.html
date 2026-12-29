@@ -62,7 +62,7 @@
         <h1>Política de Privacidad</h1>
         <p>Explicamos de forma clara qué datos recopila <strong>ruma</strong>, cómo los protegemos, cómo interactuamos con Google Drive y cómo puedes eliminarlos en cualquier momento.</p>
         <div class="legal-meta">
-          <span><strong>Última actualización:</strong> Diciembre de 2026</span>
+          <span><strong>Última actualización:</strong> 29 de diciembre de 2026</span>
           <span><strong>Contacto de privacidad:</strong> kovex.apps@gmail.com</span>
         </div>
       </div>
@@ -107,28 +107,53 @@
             <tbody>
               <tr>
                 <td data-label="Categoría"><strong>Cuenta y perfil</strong></td>
-                <td data-label="Datos concretos">Nombre visible, <code>@usuario</code>, correo electrónico, número de teléfono (opcional), fecha de nacimiento (para verificar edad mínima de 13 años y cumpleaños en tus grupos), foto de perfil, biografía, preferencias de tema y marco. Los demás integrantes no ven tu correo ni tu teléfono, y tampoco tu año de nacimiento si eliges ocultarlo.</td>
+                <td data-label="Datos concretos">Nombre visible, <code>@usuario</code>, correo electrónico, número de teléfono (opcional), fecha de nacimiento (para verificar edad mínima de 13 años y cumpleaños en tus grupos), foto de perfil, biografía, preferencias de tema y marco. La app no muestra tu correo ni tu teléfono a los demás integrantes, y tampoco tu año de nacimiento si eliges ocultarlo. La excepción es Google Drive: si el espacio tiene carpeta de Recuerdos, tu correo confirmado se guarda en los datos de ese espacio y se usa para compartirte la carpeta, así que las personas con acceso a ella pueden verlo.</td>
                 <td data-label="Finalidad">Identificarte ante los integrantes de tus espacios, celebrar cumpleaños automáticamente y sincronizar tu cuenta entre dispositivos.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Credenciales y sesión</strong></td>
-                <td data-label="Datos concretos">Autenticación gestionada mediante Firebase Authentication (correo/contraseña o Google Sign-In), tokens JWT verificados en servidor y tokens técnicos cifrados en Android Keystore.</td>
-                <td data-label="Finalidad">Acceso seguro y verificación de identidad sin almacenar contraseñas en texto plano.</td>
+                <td data-label="Datos concretos">Autenticación gestionada mediante Firebase Authentication (correo/contraseña o Google Sign-In), si tu correo está confirmado y cuándo te enviamos el mensaje de confirmación, tokens JWT verificados en servidor y tokens técnicos cifrados en Android Keystore.</td>
+                <td data-label="Finalidad">Acceso seguro, comprobar que el correo es tuyo y verificar tu identidad sin almacenar contraseñas en texto plano.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Solicitudes y bloqueos</strong></td>
-                <td data-label="Datos concretos">Si un grupo exige aprobación, tu solicitud para entrar con tu nombre, <code>@usuario</code> y foto. También la lista de personas expulsadas de cada grupo. Solo las ven sus administradores.</td>
+                <td data-label="Datos concretos">Si un grupo exige aprobación, tu solicitud para entrar con tu nombre, <code>@usuario</code> y foto. También la lista de personas expulsadas de cada grupo. Solo las ven sus administradores. Las personas que bloqueas tú se guardan en tu cuenta.</td>
                 <td data-label="Finalidad">Que cada grupo decida quién entra y evitar el regreso de personas expulsadas.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Contenido de grupos y pareja</strong></td>
-                <td data-label="Datos concretos">Actividades, planes de cine, responsabilidades, metas, notas, fechas especiales y aniversarios, reseñas, progreso de películas/series/libros, canciones, un resumen compacto y anónimo de gustos (<code>tasteProfile</code>: calificaciones y géneros sin nombres de otros grupos ni reseñas privadas) para <strong>Compatibilidad de Gustos</strong>, mensajes y juegos del chat (archivados de forma local-first en tu dispositivo), partidas de Modo Fiesta (incluidas cartas personalizadas del grupo), estados del día, latidos, respuestas de la Pregunta Diaria, vales de amor, cápsulas del tiempo y bucket list.</td>
+                <td data-label="Datos concretos">Actividades, planes de cine, responsabilidades, metas, notas, fechas especiales y aniversarios, reseñas, progreso de películas/series/libros, canciones, un resumen compacto de tus gustos (<code>tasteProfile</code>: calificaciones y géneros, sin nombres de otros grupos ni reseñas) que comparten tus espacios para la <strong>Compatibilidad de Gustos</strong>, mensajes y juegos del chat (archivados de forma local-first en tu dispositivo), si estás escribiendo y hasta dónde has leído el chat, partidas de Modo Fiesta (incluidas cartas personalizadas del grupo), estados del día, latidos, respuestas de la Pregunta Diaria, vales de amor, cápsulas del tiempo y bucket list.</td>
                 <td data-label="Finalidad">Sincronizar en tiempo real la información compartida con los integrantes autorizados de cada espacio y calcular tu afinidad personal sin exponer otros espacios.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Uso del servicio</strong></td>
-                <td data-label="Datos concretos">Cuántas peticiones hace tu cuenta a nuestro servidor cada día y a qué parte de la app corresponden (por ejemplo, películas y series o Modo Fiesta). No guardamos qué buscaste.</td>
+                <td data-label="Datos concretos">Cuántas peticiones hace tu cuenta a nuestro servidor cada día y a qué parte de la app corresponden (por ejemplo, películas y series o Modo Fiesta). No guardamos quién hizo cada búsqueda.</td>
                 <td data-label="Finalidad">Controlar los límites y costos del servicio y detectar abusos. Se conserva hasta 60 días o hasta que elimines tu cuenta.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Películas y series añadidas</strong></td>
+                <td data-label="Datos concretos">Qué películas y series añade cada grupo durante el mes y cuántas veces se ha añadido cada título entre todos los grupos, sin indicar cuáles.</td>
+                <td data-label="Finalidad">Aplicar el límite mensual de cada plan y saber qué títulos son más populares. El registro por grupo se borra al terminar el mes; el total por título no identifica a nadie.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Suscripción</strong></td>
+                <td data-label="Datos concretos">Tu plan, el producto comprado y su fecha de vencimiento. Los pagos los procesa Google Play.</td>
+                <td data-label="Finalidad">Activar las funciones de tu plan.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Dispositivo y conexión</strong></td>
+                <td data-label="Datos concretos">Un identificador del dispositivo, su plataforma y el token de notificaciones. Tu dirección IP se usa al momento de conectarte para limitar intentos de acceso y abusos; no la guardamos en nuestra base de datos.</td>
+                <td data-label="Finalidad">Enviarte notificaciones y proteger el servicio.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Reportes</strong></td>
+                <td data-label="Datos concretos">Si reportas contenido o a una persona: tu cuenta y correo, qué reportas, el motivo y lo que escribas.</td>
+                <td data-label="Finalidad">Moderar el contenido y proteger a los usuarios.</td>
+              </tr>
+              <tr>
+                <td data-label="Categoría"><strong>Reconocimientos</strong></td>
+                <td data-label="Datos concretos">Si participaste en la prueba cerrada de ruma con el grupo de testers, que tienes ese reconocimiento y desde cuándo. Lo ven las personas con las que compartes un grupo.</td>
+                <td data-label="Finalidad">Mostrar tu insignia y los adornos de perfil que incluye.</td>
               </tr>
               <tr>
                 <td data-label="Categoría"><strong>Multimedia</strong></td>
@@ -146,6 +171,9 @@
             <li>Permitirte crear grupos privados de amigos y un espacio privado de pareja, invitar integrantes mediante código y colaborar en tiempo real.</li>
             <li>Organizar y respaldar los archivos multimedia de Recuerdos directamente en la subcarpeta de cada espacio dentro de tu carpeta <code>Ruma 🌷</code> en Google Drive.</li>
             <li>Enviar notificaciones push y recordatorios de fechas especiales, mensajes, latidos, vales y actividades solicitadas por tus espacios.</li>
+            <li>Enviarte el correo con el que confirmas tu dirección o recuperas tu contraseña.</li>
+            <li>Aplicar los límites de cada plan y proteger el servicio frente a abusos.</li>
+            <li>Moderar el contenido reportado.</li>
             <li>Responder solicitudes de soporte técnico o de eliminación de cuenta y datos.</li>
           </ul>
           <p>Nunca utilizamos tus mensajes, cartas, recuerdos ni información de perfil para entrenamiento de modelos de inteligencia artificial ni para publicidad de terceros.</p>
@@ -153,7 +181,7 @@
 
         <section id="google-apis">
           <h2>4. Datos de Google y Política de Uso Limitado</h2>
-          <p>Cuando decides conectar tu cuenta de Google para utilizar las funciones de respaldo en Google Drive, ruma solicita únicamente los permisos (<em>scopes</em>) mínimos necesarios:</p>
+          <p>Conectar Google Drive solo es necesario para crear un grupo o espacio de pareja, porque ahí se guardan sus recuerdos. Para unirte a uno no hace falta. Cuando conectas tu cuenta de Google, ruma solicita únicamente los permisos (<em>scopes</em>) mínimos necesarios:</p>
           <ul>
             <li><code>openid</code>, <code>email</code> y <code>profile</code>: para autenticar tu identidad y mostrar tu correo, nombre e imagen de la cuenta de Google vinculada.</li>
             <li><code>https://www.googleapis.com/auth/drive.file</code>: permiso de alcance mínimo para crear y gestionar exclusivamente tu carpeta raíz privada <code>Ruma 🌷</code>, una subcarpeta independiente por cada espacio del cual eres propietario (<code>Ruma 🌷 / [Nombre del Grupo o Pareja]</code>), dentro de cada una las subcarpetas de recuerdos (<code>[Título] - [Fecha]</code>) y, de forma opcional bajo tu solicitud directa, un archivo personal de respaldo del historial de chats (<code>ruma-chat-backup-v1.json</code>).</li>
@@ -161,7 +189,7 @@
 
           <div class="callout">
             <strong>Aislamiento por espacio y Cumplimiento de Uso Limitado (Google API Services User Data Policy)</strong>
-            El uso y la transferencia por parte de ruma de la información recibida de las APIs de Google a cualquier otra aplicación cumplirán estrictamente con la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de <strong>Uso Limitado (Limited Use)</strong>. Tu carpeta raíz <code>Ruma 🌷</code> permanece privada y nunca se comparte; únicamente se comparte la subcarpeta específica de cada grupo con los miembros de ese espacio. Con el permiso <code>drive.file</code>, ruma no puede ver, leer, modificar ni eliminar archivos de tu Google Drive ajenos a los creados o seleccionados con ruma.
+            El uso y la transferencia por parte de ruma de la información recibida de las APIs de Google a cualquier otra aplicación cumplirán estrictamente con la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de <strong>Uso Limitado (Limited Use)</strong>. Tu carpeta raíz <code>Ruma 🌷</code> permanece privada y nunca se comparte; únicamente se comparte la subcarpeta específica de cada grupo con los miembros de ese espacio que tienen su correo confirmado, y ruma les retira ese acceso cuando salen o son expulsados. Con el permiso <code>drive.file</code>, ruma no puede ver, leer, modificar ni eliminar archivos de tu Google Drive ajenos a los creados o seleccionados con ruma.
           </div>
 
           <p>Puedes desconectar tu cuenta de Google desde ruma o revocar el acceso en cualquier momento desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
@@ -172,8 +200,8 @@
           <ul>
             <li><strong>Cifrado en tránsito:</strong> todas las comunicaciones con nuestros servidores y APIs externas se realizan exclusivamente mediante HTTPS/TLS.</li>
             <li><strong>Autenticación y credenciales:</strong> la autenticación de cuentas opera con <strong>Firebase Authentication</strong> y tokens JWT verificados en servidor; en Android los tokens de sesión y OAuth se almacenan cifrados mediante Android Keystore. Nunca almacenamos contraseñas en texto plano.</li>
-            <li><strong>Control de acceso y chat local-first:</strong> los datos de cada grupo y espacio de pareja en Firebase Realtime Database están restringidos por reglas de seguridad únicamente a los miembros autorizados de ese espacio y al servidor de ruma. El historial completo del chat se conserva localmente en tu dispositivo (<em>local-first</em>), con una ventana móvil de sincronización en nube de <strong>7 días</strong>; las fotos y notas de voz enviadas en el chat usan un relay temporal en <strong>Cloudflare R2</strong> con eliminación automática a los <strong>14 días</strong>. Los archivos pesados de Recuerdos se respaldan en la subcarpeta dedicada de tu Google Drive.</li>
-            <li><strong>Acceso del equipo de ruma:</strong> para dar soporte y administrar los límites del servicio, el administrador de ruma puede consultar los datos de tu cuenta (como tu correo y tu teléfono, nunca tu contraseña), los nombres de los grupos a los que perteneces, tu uso del servicio, las películas y series que añadiste y las calificaciones que les diste. Esa herramienta <strong>no muestra tus chats, comentarios, reseñas, fotos ni recuerdos</strong>, exige verificación en dos pasos y registra cada consulta.</li>
+            <li><strong>Control de acceso y chat local-first:</strong> los datos de cada grupo y espacio de pareja en Firebase Realtime Database están restringidos por reglas de seguridad únicamente a los miembros autorizados de ese espacio y al servidor de ruma, y limitan quién puede editar o borrar cada contenido. El historial completo del chat se conserva localmente en tu dispositivo (<em>local-first</em>), y en la nube se mantienen los mensajes de los últimos <strong>7 días</strong> o los últimos <strong>120</strong>, lo que abarque más, además del mensaje fijado; las fotos y notas de voz enviadas en el chat usan un relay temporal en <strong>Cloudflare R2</strong> con eliminación automática a los <strong>14 días</strong>. Si un administrador envía el historial del chat a un nuevo integrante, ese paquete se borra al descargarlo o, como máximo, a las <strong>48 horas</strong>. Los archivos pesados de Recuerdos se respaldan en la subcarpeta dedicada de tu Google Drive.</li>
+            <li><strong>Acceso del equipo de ruma:</strong> para dar soporte y administrar los límites del servicio, el administrador de ruma puede consultar los datos de tu cuenta (como tu correo, tu teléfono, cómo inicias sesión y la cuenta de Google Drive conectada, nunca tu contraseña), los nombres de los grupos a los que perteneces, tu uso del servicio, las películas y series que añadiste y las calificaciones que les diste. Esa herramienta <strong>no muestra tus chats, comentarios, reseñas, fotos ni recuerdos</strong>, exige verificación en dos pasos y registra cada consulta.</li>
             <li><strong>Operación en segundo plano (Android):</strong> la app utiliza notificaciones push (Firebase Cloud Messaging), transferencias de archivos iniciadas por el usuario hacia Google Drive (WorkManager / servicio con notificación visible de progreso) y recordatorios locales programados para cumpleaños, aniversarios, planes y metas.</li>
           </ul>
         </section>
@@ -183,18 +211,33 @@
           <p>Para ofrecer sus funciones, ruma se comunica con los siguientes servicios externos:</p>
           <ul>
             <li><strong>Google Firebase (Authentication, Realtime Database y Cloud Messaging):</strong> gestión segura de cuentas, sincronización en tiempo real de tus espacios y envío de notificaciones push (almacenando el token técnico del dispositivo mientras mantengas sesión iniciada).</li>
-            <li><strong>Cloudflare Workers y Cloudflare R2:</strong> capa intermediaria segura para búsqueda de catálogo multimedia (con caché de 24 h), envío de notificaciones push, validación de códigos de invitación, cartas personalizadas y giros de Modo Fiesta, sincronización de suscripciones, eliminación definitiva de cuentas y relay temporal de multimedia del chat en R2 (borrado automático a los 14 días).</li>
-            <li><strong>Google Play Billing y RevenueCat (Android):</strong> procesamiento oficial de las suscripciones <strong>ruma Parejas</strong>, <strong>ruma Plus</strong> y <strong>ruma Extra</strong> y verificación del estado de compra. ruma nunca accede ni almacena datos de tu tarjeta bancaria.</li>
-            <li><strong>Google Drive API (opcional, alcance <code>drive.file</code>):</strong> almacenamiento directo de álbumes de Recuerdos organizados por espacio y respaldo personal opcional de chats (<code>ruma-chat-backup-v1.json</code>) dentro de tu propia carpeta <code>Ruma 🌷</code>.</li>
-            <li><strong>TMDb, Apple iTunes, LRCLIB, Google Books y Open Library:</strong> búsquedas públicas de fichas técnicas y cartelera de cine en Colombia en caché (películas, series, canciones, letras y libros) sin enviar datos personales.</li>
+            <li><strong>Cloudflare Workers, D1 y R2:</strong> servidor de ruma. Se encarga de la búsqueda de películas y series, con una copia compartida de las fichas que se renueva de forma periódica y no indica quién las consultó, envío de notificaciones push, validación de códigos de invitación, cartas personalizadas y giros de Modo Fiesta, límites de cada plan, medición del uso, sincronización de suscripciones, solicitudes de borrado, eliminación definitiva de cuentas y relay temporal de multimedia del chat en R2 (borrado automático a los 14 días).</li>
+            <li><strong>Google Play Billing y RevenueCat (Android):</strong> procesamiento oficial de las suscripciones <strong>ruma Parejas</strong>, <strong>ruma Plus</strong> y <strong>ruma Extra</strong> y verificación del estado de compra. RevenueCat recibe el identificador interno de tu cuenta, no tu nombre ni tu correo. ruma nunca accede ni almacena datos de tu tarjeta bancaria.</li>
+            <li><strong>Google Drive API (necesaria solo para crear espacios, alcance <code>drive.file</code>):</strong> almacenamiento directo de álbumes de Recuerdos organizados por espacio y respaldo personal opcional de chats (<code>ruma-chat-backup-v1.json</code>) dentro de tu propia carpeta <code>Ruma 🌷</code>.</li>
+            <li><strong>TMDb, Apple iTunes, LRCLIB, Google Books, Open Library y Wikipedia:</strong> fichas de películas, series, canciones, letras, libros y autores, y cartelera de cine en Colombia. Reciben lo que buscas, sin tu nombre ni los datos de tu cuenta. Las películas y series se consultan desde nuestro servidor; las demás búsquedas y las imágenes se piden desde tu dispositivo, por lo que esos servicios ven tu dirección IP, como en cualquier página web.</li>
+            <li><strong>Google Fonts:</strong> tipografías de la app. Google recibe la dirección IP de tu dispositivo al descargarlas.</li>
             <li><strong>Enlaces externos de cines (Colombia):</strong> los accesos a cadenas de cine (Cine Colombia, Cinemark, Cineprox, Cinépolis, Royal Films) y JustWatch CO se abren en tu navegador o Chrome Custom Tabs sin enviar datos personales desde ruma.</li>
           </ul>
         </section>
 
         <section id="conservacion">
           <h2>7. Conservación y eliminación de datos</h2>
-          <p>Conservamos los datos de tu cuenta y espacios mientras tu cuenta permanezca activa para prestar el Servicio. Puedes eliminar mensajes individuales, recuerdos, vales, cápsulas, elementos del bucket list, actividades o espacios creados por ti, así como <strong>reportar contenido o bloquear usuarios</strong> directamente desde la aplicación.</p>
-          <p>Puedes eliminar tu cuenta completa y todos tus datos personales <strong>al instante desde dentro de la app</strong> (<em>Ajustes → Privacidad y Términos → Eliminar mi cuenta ahora</em>) o a través de nuestra página web pública de <a href="eliminar-cuenta.html">Eliminación de Cuenta y Datos</a>.</p>
+          <p>Conservamos los datos de tu cuenta y espacios mientras tu cuenta permanezca activa para prestar el Servicio, salvo los que tienen un plazo propio:</p>
+          <ul>
+            <li><strong>Mensajes del chat en la nube:</strong> los de los últimos 7 días o los últimos 120, lo que abarque más. Las copias en los teléfonos las controla cada persona.</li>
+            <li><strong>Fotos, videos y notas de voz del chat:</strong> 14 días.</li>
+            <li><strong>Historial enviado a un nuevo integrante:</strong> hasta 48 horas.</li>
+            <li><strong>Uso del servicio por cuenta:</strong> hasta 60 días.</li>
+            <li><strong>Películas y series añadidas por grupo:</strong> hasta terminar el mes.</li>
+          </ul>
+          <p>Puedes eliminar mensajes individuales, recuerdos, vales, cápsulas, elementos del bucket list, actividades o espacios creados por ti, así como <strong>reportar contenido o bloquear usuarios</strong> directamente desde la aplicación.</p>
+          <p>Para borrar tus datos tienes tres opciones:</p>
+          <ul>
+            <li><strong>Eliminar tu cuenta al instante</strong> (<em>Ajustes → Privacidad y legal → Eliminar mi cuenta ahora</em>): borra tu acceso, tu perfil, tu <code>@usuario</code>, tus notificaciones y tu membresía en los grupos. Lo que compartiste en grupos donde quedan otras personas (mensajes, recuerdos, comentarios o calificaciones) sigue visible para ellas.</li>
+            <li><strong>Borrar parte de tus datos</strong> (<em>Ajustes → Privacidad y legal → Borrar parte de mis datos</em>): eliges tus mensajes, tus recuerdos o lo demás que añadiste, sin cerrar tu cuenta. Lo hacemos en un máximo de 7 días hábiles.</li>
+            <li><strong>Pedir el borrado total</strong> desde la página de <a href="eliminar-cuenta.html">Eliminación de Cuenta y Datos</a>: borra tu cuenta y también lo que compartiste en tus grupos. Te pediremos confirmarlo dentro de la app para comprobar que la cuenta es tuya.</li>
+          </ul>
+          <p>El borrado no alcanza los mensajes que ya están guardados en los teléfonos de otras personas ni lo que dejaste en grupos de los que ya habías salido. Después de borrar conservamos lo mínimo: la constancia de las solicitudes de borrado (identificador interno de la cuenta, fechas y qué se borró), los reportes de moderación y, en los grupos de los que te expulsaron, el identificador que impide volver a entrar. Google Play y RevenueCat conservan el historial de compras según sus propias políticas.</p>
           <p>Ten en cuenta que los archivos respaldados en tu propio Google Drive (<code>Ruma 🌷</code> y sus subcarpetas) permanecen bajo tu control directo dentro de tu cuenta de Google, donde puedes borrarlos cuando desees.</p>
         </section>
 
@@ -203,7 +246,7 @@
           <p>En cualquier momento tienes derecho a:</p>
           <ul>
             <li><strong>Acceso y rectificación:</strong> consultar y editar tus datos de perfil directamente desde Ajustes dentro de ruma.</li>
-            <li><strong>Eliminación:</strong> solicitar el borrado definitivo de tu cuenta y datos personales.</li>
+            <li><strong>Eliminación:</strong> borrar tu cuenta, o solo una parte de tus datos, como se explica en la sección 7.</li>
             <li><strong>Revocación de permisos:</strong> retirar el acceso de micrófono, galería o Google Drive desde la configuración de tu dispositivo o de tu cuenta de Google.</li>
           </ul>
         </section>
