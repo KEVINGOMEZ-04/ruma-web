@@ -56,7 +56,7 @@
       src: 'assets/screens/screen-movies.webp',
       kicker: 'Club de Cine · Cartelera CO',
       title: 'Películas TMDb y Cartelera de Cine en Colombia',
-      desc: 'Lleva el estado individual de cada integrante, califica y decide qué ver en el chat. En ruma Extra desbloqueas la Cartelera de Cine en Colombia (5 cadenas en 21+ ciudades) con afinidad grupal y planes con checklist.'
+      desc: 'Lleva el estado individual de cada integrante, califica y decide qué ver en el chat. En los espacios Premium desbloqueas la Cartelera de Cine en Colombia (5 cadenas en 21+ ciudades) con afinidad grupal y planes con checklist.'
     },
     {
       id: 'series',
@@ -566,7 +566,7 @@
       });
     }
 
-    // 2. Compatibilidad de Gustos (ruma Extra)
+    // 2. Compatibilidad de Gustos (espacios Premium)
     const TASTE_PROFILES = {
       sofi: {
         pct: '92%',
